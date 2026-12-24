@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gacha Simulator</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(circle at 50% 0%,#1b2340,#080b16 70%);color:#e8ecf7;
+    display:flex;flex-direction:column;align-items:center;padding:18px 12px 40px}
+  h1{font-size:20px;margin:6px 0 2px;letter-spacing:.5px}
+  .sub{font-size:12px;color:#8d97b5;margin-bottom:14px;text-align:center}
+  .bar{width:100%;max-width:620px;display:flex;justify-content:space-between;gap:8px;font-size:13px;
+    background:#121a30cc;border:1px solid #26304d;border-radius:14px;padding:10px 14px;margin-bottom:14px}
+  .bar b{color:#ffd76a}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  button{cursor:pointer;border:none;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;
+    color:#0b1020;background:linear-gradient(135deg,#ffd76a,#f0a132);transition:.15s}
+  button:hover{transform:translateY(-2px)}
+  button.ghost{background:#1b2440;color:#aab6d6}
+  button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  #stage{width:100%;max-width:620px;min-height:290px;display:flex;align-items:center;justify-content:center}
+  .grid{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .card{position:relative;border-radius:12px;padding:8px 4px 6px;text-align:center;background:#151d33;
+    border:1px solid #2a3554;opacity:0;transform:scale(.5);animation:pop .35s forwards}
+  .card>*{position:relative;z-index:1}
+  .card .ico{font-size:26px;display:block;line-height:1.2}
+  .card .nm{font-size:9px;color:#c8d2ec;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  .card .st{font-size:11px;font-weight:800;margin-top:2px}
+  .card.r4{border-color:#8b5cf6;background:linear-gradient(160deg,#241b45,#151d33);box-shadow:0 0 14px #8b5cf655}
+  .card.r4 .st{color:#b794ff}
+  .card.r5{border-color:#ffd76a;background:linear-gradient(160deg,#3a2c10,#151d33);box-shadow:0 0 22px #ffd76a88}
+  .card.r5 .st{color:#ffd76a}
+  .card.r5::after{content:"";position:absolute;inset:0;border-radius:12px;z-index:0;
+    background:linear-gradient(120deg,transparent 30%,#ffffff66,transparent 70%);background-size:200% 100%;
+    animation:shine 1.8s infinite}
+  @keyframes pop{to{opacity:1;transform:scale(1)}}
+  @keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  #flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff3c4,transparent 65%)}
+  #flash.on{animation:fl .7s ease-out}
+  @keyframes fl{0%{opacity:.95}100%{opacity:0}}
+  #log{width:100%;max-width:620px;margin-top:18px;font-size:12px;color:#8d97b5}
+  #log div{display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px dashed #1e2942;gap:8px}
+  #log b{color:#e8ecf7;white-space:nowrap}
+</style>
+</head>
+<body>
+  <h1>✦ Gacha Simulator ✦</h1>
+  <p class="sub">Tarikan 5★ dijamin di 90 kejadian · 4★ dijamin di 10</p>
+
+  <div class="bar">
+    <span>💎 Permata <b id="gems">1600</b></span>
+    <span>Pity 5★ <b id="p5">0</b>/90</span>
+    <span>4★ <b id="p4">0</b>/10</span>
+  </div>
+
+  <div class="btns">
+    <button id="b1">Tarik 1× (160)</button>
+    <button id="b10">Tarik 10× (1600)</button>
+    <button id="reset" class="ghost">Reset</button>
+  </div>
+
+  <div id="stage"></div>
+  <div id="log"></div>
+  <div id="flash"></div>
+
+<script>
+const POOL = {
+  5: [
+    {n:"Pedang Fajar",e:"🗡️"},{n:"Kaisar Naga",e:"🐉"},{n:"Bintang Utara",e:"🌟"},
+    {n:"Ratu Badai",e:"👑"},{n:"Seraph Emas",e:"🪽"}
+  ],
+  4: [
+    {n:"Penjaga Hutan",e:"🌲"},{n:"Ksatria Salju",e:"❄️"},{n:"Penyihir Bulan",e:"🌙"},
+    {n:"Alkemis Merah",e:"⚗️"},{n:"Panah Angin",e:"🏹"}
+  ],
+  3: [
+    {n:"Perisai Besi",e:"🛡️"},{n:"Tongkat Kayu",e:"🪄"},{n:"Buku Doa",e:"📕"},
+    {n:"Cincin Perak",e:"💍"},{n:"Jubah Linen",e:"🧥"},{n:"Kristal Kecil",e:"💠"}
+  ]
+};
+const COST = 160, MAX = 1600;
+const S = {gems: MAX, p5: 0, p4: 0, log: []};
+const $ = id => document.getElementById(id);
+
+function rollOne(){
+  S.p5++; S.p4++;
+  let r;
+  if (S.p5 >= 90) r = 5;
+  else if (S.p4 >= 10) r = 4;
+  else {
+    const x = Math.random() * 100;
+    r = x < 0.6 ? 5 : x < 5.7 ? 4 : 3;
+  }
+  if (r === 5) S.p5 = 0;
+  if (r >= 4) S.p4 = 0;
+  const pool = POOL[r];
+  return {r, item: pool[Math.floor(Math.random() * pool.length)]};
+}
+
+function draw(n){
+  if (S.gems < COST * n) return;
+  S.gems -= COST * n;
+  const results = Array.from({length: n}, rollOne);
+
+  const stage = $("stage");
+  stage.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  results.forEach((res, i) => {
+    const c = document.createElement("div");
+    c.className = `card r${res.r}`;
+    c.style.animationDelay = (i * 90) + "ms";
+    c.innerHTML = `<span class="ico">${res.item.e}</span>
+      <span class="nm">${res.item.n}</span>
+      <span class="st">${"★".repeat(res.r)}</span>`;
+    grid.appendChild(c);
+  });
+  stage.appendChild(grid);
+
+  if (results.some(r => r.r === 5)) {
+    const f = $("flash");
+    f.classList.remove("on");
+    void f.offsetWidth;
+    f.classList.add("on");
+  }
+
+  const best = Math.max(...results.map(r => r.r));
+  const names = results.map(r => `${"★".repeat(r.r)} ${r.item.n}`).join(", ");
+  S.log.unshift({best, names, n});
+  S.log = S.log.slice(0, 8);
+  paint();
+}
+
+function paint(){
+  $("gems").textContent = S.gems;
+  $("p5").textContent = S.p5;
+  $("p4").textContent = S.p4;
+  $("b1").disabled = S.gems < COST;
+  $("b10").disabled = S.gems < COST * 10;
+  $("log").innerHTML = S.log.map(l =>
+    `<div><b>${"★".repeat(l.best)}</b><span>${l.names}</span></div>`).join("");
+}
+
+$("b1").onclick = () => draw(1);
+$("b10").onclick = () => draw(10);
+$("reset").onclick = () => { S.gems = MAX; S.p5 = 0; S.p4 = 0; S.log = []; $("stage").innerHTML = ""; paint(); };
+paint();
+</script>
+</body>
+</html>
