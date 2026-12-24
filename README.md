@@ -16,4 +16,4 @@ Unduh `gacha.html`, buka di browser (Chrome/Safari/Firefox/Edge), lalu tarik gac
 - **Mobile-first**: navigasi tab bawah Tarik / Koleksi / Riwayat / Statistik / Pengaturan.
 
 ## Kode redeem
-`BINTANG2026` · `GACHAHADIR` · `MALAMEMAS`
+`BINTANG2026` · `GACHAHADIR` · `MALAMEMAS` · `DIAMOND2JT` (bonus 2.000.000 💎, sekali pakai)
