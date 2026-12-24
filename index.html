@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060a13">
+<title>Idle</title>
+<meta name="description" content="Idle — game idle crypto mining: bangun rig, rekrut manager, tambang Bitcoin &amp; altcoin, dan bangun tambang kripto kamu. Seru dimainkan santai, bisa offline.">
+<meta name="application-name" content="Idle">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Idle">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Idle">
+<meta property="og:title" content="Idle — Crypto Miner Tycoon">
+<meta property="og:description" content="Idle — game idle crypto mining: bangun rig, rekrut manager, tambang Bitcoin &amp; altcoin, dan bangun tambang kripto kamu. Seru dimainkan santai, bisa offline.">
+<meta property="og:url" content="https://patrayt1-art.github.io/gacha-bintang/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Idle — Crypto Miner Tycoon">
+<meta name="twitter:description" content="Idle — game idle crypto mining: bangun rig, rekrut manager, tambang Bitcoin &amp; altcoin, dan bangun tambang kripto kamu. Seru dimainkan santai, bisa offline.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2334f5a0%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M17%2049%20L42%2024%22%20stroke%3D%22%2304121a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M31.8%2013%20Q47.6%2018.4%2053%2034.2%22%20stroke%3D%22%2304121a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
+<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2334f5a0%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a78bfa%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M17%2049%20L42%2024%22%20stroke%3D%22%2304121a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M31.8%2013%20Q47.6%2018.4%2053%2034.2%22%20stroke%3D%22%2304121a%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --bg:#060a13;--panel:#0c1424;--panel2:#111c30;--line:#1e2d45;--text:#e8eefb;--muted:#8193ad;
+  --green:#34f5a0;--cyan:#38bdf8;--gold:#fbbf24;--red:#f87171;--purple:#a78bfa;--pink:#f472b6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 480px at 18% -10%,rgba(56,189,248,.15),transparent 60%),
+    radial-gradient(900px 430px at 105% 0,rgba(52,245,160,.10),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px;line-height:1.42;min-height:100vh;-webkit-tap-highlight-color:transparent;
+}
+button,select,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.topwrap{position:sticky;top:0;z-index:60;background:rgba(6,10,19,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(56,189,248,.14)}
+header{max-width:780px;margin:0 auto;padding:9px 12px 4px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand-wrap{display:flex;flex-direction:column;min-width:0}
+.brand{font-weight:800;font-size:16px;letter-spacing:.4px;display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.brand-tagline{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-top:1px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-name{background:linear-gradient(90deg,#34f5a0,#38bdf8 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden;text-overflow:ellipsis}
+.edition{font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#04121a;background:linear-gradient(135deg,#34f5a0,#38bdf8);padding:2px 6px;border-radius:99px;flex:0 0 auto}
+.save-pill{font-size:10px;font-weight:700;color:var(--green);background:rgba(52,245,160,.08);border:1px solid rgba(52,245,160,.28);padding:3px 8px;border-radius:99px;white-space:nowrap;flex:0 0 auto}
+.save-pill.saving{color:var(--gold);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.save-pill.error{color:var(--red);border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08)}
+.res-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.res{background:linear-gradient(180deg,#0e1829,#0a1220);border:1px solid var(--line);border-radius:11px;padding:6px 8px;min-width:0}
+.res span{display:block;font-size:9.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res b{display:block;font-size:13px;font-weight:800;color:#f1f6ff;margin-top:1px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resRate{color:var(--green)}
+nav#tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 9px;max-width:780px;margin:0 auto;scrollbar-width:none}
+nav#tabs::-webkit-scrollbar{display:none}
+.tab-group{flex:0 0 auto;font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#5b6c85;display:flex;align-items:center;padding-left:6px;margin-left:2px;border-left:1px solid #1e2d45}
+.tab-group:first-child{border-left:none;padding-left:0;margin-left:0}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:#0d1626;border:1px solid var(--line);color:#aebdd2;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;white-space:nowrap;transition:all .15s}
+.tab.active{background:linear-gradient(135deg,rgba(52,245,160,.2),rgba(56,189,248,.2));border-color:rgba(52,245,160,.6);color:#ecfff7;box-shadow:0 0 14px rgba(52,245,160,.14)}
+main{max-width:780px;margin:0 auto;padding:12px 12px 96px}
+.card{background:linear-gradient(180deg,rgba(17,28,48,.92),rgba(11,19,34,.94));border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:10px;box-shadow:0 6px 22px rgba(0,0,0,.22)}
+.card.hero{border-color:rgba(56,189,248,.32);background:linear-gradient(150deg,rgba(16,38,56,.95),rgba(10,22,36,.95) 55%,rgba(18,20,44,.95))}
+.card.empty{text-align:center;color:var(--muted);border-style:dashed;padding:20px 12px}
+.row{display:flex;align-items:center;gap:8px}
+.row.between{justify-content:space-between}
+.row.gap{flex-wrap:wrap}
+.row.top{align-items:flex-start}
+.right{text-align:right}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;font-weight:800;font-size:13px;letter-spacing:.2px;margin:16px 2px 8px;color:#dbe7f7}
+.section-title span{font-size:11px;font-weight:600;color:var(--muted)}
+.hero .big-rate{font-size:26px;font-weight:900;letter-spacing:-.4px;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.15}
+.hero .big-rate small{font-size:12px;font-weight:700;color:var(--muted)}
+.hero .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.hero .label{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--cyan)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.seg-btn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:#0a1322;border:1px solid var(--line);border-radius:11px;padding:7px 8px;color:var(--text);text-align:left;min-width:0}
+.seg-btn b{font-size:11px;white-space:nowrap}
+.seg-btn span{font-size:11px;color:#cdd9ea;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seg-btn i{font-style:normal;font-size:9.5px;font-weight:700}
+.seg-btn i.up{color:var(--green)} .seg-btn i.down{color:var(--red)}
+.seg-btn.active{border-color:var(--green);background:rgba(52,245,160,.09);box-shadow:0 0 0 1px rgba(52,245,160,.25) inset}
+.hint{font-size:11.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+.hint b{color:#d7e5f6}
+.hint.warn-hint{border-top:1px dashed #24344c;padding-top:8px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.3);color:#bde9ff}
+.badge.green{background:rgba(52,245,160,.12);border-color:rgba(52,245,160,.35);color:#b8ffe1}
+.badge.gold{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde68a}
+.badge.red{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35);color:#fecaca}
+.badge.purple{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.38);color:#ddd2ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#152238;border:1px solid #2a3c59;color:#dbe7f7;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;line-height:1.2;transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#19c98a,#22b8dc);border:none;color:#03131b;box-shadow:0 4px 14px rgba(34,197,150,.24)}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border:none;color:#241703}
+.btn.danger{background:linear-gradient(135deg,#dc2626,#f87171);border:none;color:#fff}
+.btn.ghost{background:transparent;border-color:#2a3c59;color:#b9c8dc}
+.btn.small{padding:6px 9px;font-size:11.5px;border-radius:9px;min-height:30px}
+.btn.block{width:100%}
+.btn.cant{opacity:.58;filter:saturate(.7)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn s{font-weight:600;opacity:.72;font-size:10.5px;margin-left:2px}
+.up-btn{flex:1 1 200px;flex-direction:column;gap:1px;align-items:center}
+.up-btn .up-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
+.select{flex:1 1 150px;min-width:130px;background:#0a1322;border:1px solid #2a3c59;color:#dfeafa;border-radius:10px;padding:8px 9px;font-size:12px;font-weight:600}
+.select:focus{outline:2px solid rgba(56,189,248,.4);outline-offset:1px}
+.rig-card{padding:11px 12px}
+.rig-title{display:flex;align-items:center;gap:9px;min-width:0}
+.rig-title small{display:block;color:var(--muted);font-size:10.5px;font-weight:600}
+.big-emoji{font-size:23px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#0a1322;border:1px solid #23334c;border-radius:11px;flex:0 0 auto}
+.green{color:var(--green)} .gold{color:var(--gold)} .red{color:var(--red)} .cyan{color:var(--cyan)} .purple{color:var(--purple)}
+.muted{color:var(--muted)} .small{font-size:11px}
+.auto-tag{color:#c4b5fd;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 5px 3px 8px;border-radius:99px;border:1px solid;background:#0b1526}
+.chip.c-common{color:#cbd5e1;border-color:#475569}
+.chip.c-rare{color:#7dd3fc;border-color:#0ea5e9}
+.chip.c-epic{color:#c4b5fd;border-color:#8b5cf6}
+.chip.c-legendary{color:#fde68a;border-color:#f59e0b}
+.chip-x{background:transparent;border:none;color:inherit;font-size:11px;line-height:1;padding:0;min-width:20px;min-height:20px;margin:-3px -3px -3px 0;opacity:.75}
+.discount-note{font-size:10.5px;color:#fde68a;margin-top:6px;line-height:1.35}
+.grid{display:grid;gap:8px}
+.grid.shop{grid-template-columns:repeat(2,1fr)}
+.shop-card{padding:10px;margin:0}
+.shop-card small{display:block;color:var(--muted);font-size:10.5px;margin:5px 0 8px;min-height:28px}
+.shop-card .btn{width:100%}
+.plan-card .desc{font-size:11.5px;color:#b9c9dd;margin:5px 0 8px}
+.plan-card .meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.plan-card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.progress{height:7px;background:#0a1322;border-radius:99px;overflow:hidden;border:1px solid #1c2b42}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#34f5a0,#38bdf8);border-radius:99px}
+.quest-card .goal{font-size:11px;color:var(--muted);margin-top:2px}
+.list-plain{list-style:none;margin:0;padding:0}
+.log-item{font-size:11.5px;padding:6px 0;border-bottom:1px dashed #1e2d45;color:#c6d4e6}
+.log-item:last-child{border-bottom:none}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mini-card{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;background:#0a1322;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mini-card .mc-emoji{font-size:21px}
+.mini-card .mc-name{font-size:9.5px;font-weight:700;color:#cfdcee;line-height:1.2}
+.mini-card .mc-bonus{font-size:9px;color:var(--muted)}
+.mini-card.owned.c-common{border-color:#475569}
+.mini-card.owned.c-rare{border-color:#0ea5e9;box-shadow:0 0 12px rgba(14,165,233,.13)}
+.mini-card.owned.c-epic{border-color:#8b5cf6;box-shadow:0 0 12px rgba(139,92,246,.16)}
+.mini-card.owned.c-legendary{border-color:#f59e0b;box-shadow:0 0 14px rgba(245,158,11,.2)}
+.mini-card.locked{opacity:.42;filter:grayscale(.6)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-box{background:#0a1322;border:1px solid #1d2c43;border-radius:12px;padding:9px 10px}
+.stat-box span{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.stat-box b{display:block;font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:92px;resize:vertical;background:#081120;border:1px solid #2a3c59;border-radius:10px;color:#dbe7f7;padding:9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.4}
+textarea:focus{outline:2px solid rgba(56,189,248,.35)}
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:6px;width:min(92vw,420px);pointer-events:none}
+.toast{background:#101b2e;border:1px solid #2a3d5b;color:#e7effb;border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:toastIn .18s ease-out;line-height:1.35}
+.toast.ok{border-color:rgba(52,245,160,.5);background:linear-gradient(180deg,#0f2a25,#0c1a1a)}
+.toast.warn{border-color:rgba(251,191,36,.5);background:linear-gradient(180deg,#2a220f,#1a160c)}
+.toast.out{opacity:0;transform:translateY(6px);transition:all .3s}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(2,6,14,.72);backdrop-filter:blur(3px)}
+.modal-card{position:relative;width:min(100%,410px);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#111d31,#0a1322);border:1px solid #2a3f5f;border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:toastIn .2s ease-out}
+.modal-card h3{margin:0 0 8px;font-size:16px;font-weight:800}
+#modalBody{font-size:12.5px;color:#c9d7e9;line-height:1.5}
+#modalBody p{margin:0 0 8px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.pack-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pack-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:10px;background:#0a1424;border:1px solid #22324b}
+.pack-row b{font-size:12px}
+@media (max-width:430px){
+  .brand{font-size:13.5px}
+  .edition{font-size:8.5px;padding:1px 5px}
+  .res b{font-size:12px}
+  .grid.shop{grid-template-columns:1fr}
+  .shop-card small{min-height:0}
+  .hero .big-rate{font-size:23px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topwrap">
+  <header>
+    <div class="brand-row">
+      <div class="brand-wrap">
+        <div class="brand">⛏️ <span class="brand-name">IDLE</span><span class="edition">Manager</span></div>
+        <div class="brand-tagline">Crypto Miner Tycoon</div>
+      </div>
+      <div id="saveIndicator" class="save-pill">💾 Tersimpan</div>
+    </div>
+    <div class="res-row">
+      <div class="res"><span>💵 Saldo</span><b id="resUsd">$0</b></div>
+      <div class="res"><span>📈 Income</span><b id="resRate">$0/s</b></div>
+      <div class="res"><span>🪙 Koin</span><b id="resCoins">0</b></div>
+      <div class="res"><span>💼 Operasional</span><b id="resSalary">$0/mnt</b></div>
+    </div>
+  </header>
+  <nav id="tabs" aria-label="Menu game"></nav>
+</div>
+<main id="view"></main>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-act="closeModal"></div>
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div id="modalActions" class="modal-actions"></div>
+  </div>
+</div>
+<noscript><div style="padding:20px;text-align:center">JavaScript diperlukan untuk menjalankan Idle.</div></noscript>
+<script>
+'use strict';
+/* ============================================================================
+   IDLE — CRYPTO MINER TYCOON (MANAGER EDITION) v2
+   - Market tick tiap 4 detik (income & harga coin)
+   - Manager: pool refresh otomatis + tombol gratis, assign/unassign ke rig,
+     gaji dipotong tiap 60 dtk hanya jika saldo cukup (tidak pernah minus),
+     auto-upgrade sesuai rig yang dipegang (all-in-one = semua rig).
+   - Harga upgrade menampilkan harga yang benar-benar dibayar (termasuk
+     diskon 20% dari manager efisiensi).
+   - QoL: indikator "💾 Tersimpan", reset game dengan konfirmasi,
+     offline earnings (maks 2 jam), load save lama tetap aman.
+============================================================================ */
+var SAVE_KEY = 'cryptoMinerTycoonSave';
+var LEGACY_SAVE_KEYS = ['cryptoMinerTycoon','cryptoMinerTycoon_v2','cryptoMinerTycoonV2','cryptoMinerSave','crypto-miner-tycoon','crypto-miner-tycoon-save','cmt_save','cryptoMinerTycoon_manager','cryptoMinerTycoon_managerEdition'];
+var SAVE_VERSION = 2;
+var MARKET_TICK_MS = 4000;
+var MARKET_TICK_SECONDS = MARKET_TICK_MS / 1000; /* 4 detik */
+var POOL_REFRESH_MS = 90000;     /* pool manager auto-refresh 90 dtk */
+var SALARY_INTERVAL_MS = 60000;  /* gaji dipotong tiap 60 dtk */
+var PVP_COOLDOWN_MS = 30000;
+var MAX_OFFLINE_SECONDS = 7200;  /* maks 2 jam */
+var MAX_MANAGERS = 8;
+var MAX_RIGS = 12;
+var PRESTIGE_MIN = 500;          /* minimal income $/s untuk prestige */
+var YIELD = 0.0001;              /* hash × harga coin × YIELD = $/s */
+
+var COINS = {
+  BTC:  { sym:'BTC',  name:'Bitcoin',  emoji:'₿', price:62000, vol:0.012 },
+  ETH:  { sym:'ETH',  name:'Ethereum', emoji:'Ξ', price:3200,  vol:0.018 },
+  SOL:  { sym:'SOL',  name:'Solana',   emoji:'◎', price:150,   vol:0.028 },
+  DOGE: { sym:'DOGE', name:'Dogecoin', emoji:'Ð', price:0.15,  vol:0.04 }
+};
+
+var RIG_TYPES = [
+  { id:'alpha', name:'Rig Alpha', emoji:'⛏️', cost:100,     hash:1,     tint:'#34f5a0' },
+  { id:'beta',  name:'Rig Beta',  emoji:'🛠️', cost:1500,    hash:12,    tint:'#38bdf8' },
+  { id:'gamma', name:'Rig Gamma', emoji:'🏭', cost:20000,   hash:120,   tint:'#a78bfa' },
+  { id:'delta', name:'Rig Delta', emoji:'🏗️', cost:250000,  hash:1200,  tint:'#fbbf24' },
+  { id:'omega', name:'Rig Omega', emoji:'🌌', cost:3500000, hash:14000, tint:'#f472b6' }
+];
+
+var RARITIES = {
+  common:    { label:'Common',    color:'#94a3b8', weight:52, hire:[200,420],     salary:[6,12]    },
+  rare:      { label:'Rare',      color:'#38bdf8', weight:28, hire:[550,1100],    salary:[15,28]   },
+  epic:      { label:'Epic',      color:'#a78bfa', weight:15, hire:[1800,3600],   salary:[35,70]   },
+  legendary: { label:'Legendary', color:'#fbbf24', weight:5,  hire:[7000,14000],  salary:[90,160]  }
+};
+var SPEED_BY_RARITY = { common:0.2, rare:0.3, epic:0.4, legendary:0.6 };
+var ROLE_LABEL = { efficiency:'Efisiensi', speed:'Kecepatan', auto:'Auto-Upgrade', allinone:'All-in-One' };
+var ROLE_EMOJI = { efficiency:'⚡', speed:'🚀', auto:'🤖', allinone:'🌐' };
+var MANAGER_NAMES = ['Rina','Budi','Sari','Dimas','Nadia','Agus','Tari','Reza','Maya','Fajar','Lina','Joko','Citra','Bima','Dewi','Rangga','Intan','Yoga'];
+var MANAGER_EMOJIS = ['👩‍💻','👨‍💻','🧑‍🔧','👩‍🔬','🧑‍💼','👷','🧑‍🏭','🕵️','🧙','🦸','🧑‍🚀','🥷'];
+
+var RESEARCH = [
+  { id:'overclock', name:'Overclock',         emoji:'⚡', desc:'+10% income per level',                              base:4, growth:1.9, max:20 },
+  { id:'lean',      name:'Lean Ops',          emoji:'🔧', desc:'-5% biaya upgrade per level (maks -45%)',            base:6, growth:2.0, max:9  },
+  { id:'remote',    name:'Remote Monitoring', emoji:'🛰️', desc:'+20% penghasilan offline per level (dasar 50%)',     base:5, growth:1.8, max:5  },
+  { id:'hr',        name:'HR Analytics',      emoji:'🧑‍💼', desc:'-8% gaji manager per level',                        base:6, growth:1.9, max:6  },
+  { id:'trading',   name:'Algo Trading',      emoji:'📈', desc:'+6% income per level',                               base:8, growth:2.0, max:10 },
+  { id:'luck',      name:'Negotiation',       emoji:'🤝', desc:'+10% reward order & PvP per level',                  base:5, growth:1.8, max:8  }
+];
+
+var GUILDS = [
+  { id:'neon',  name:'Neon Miners', emoji:'⚡',  desc:'+3% income per level guild' },
+  { id:'guard', name:'Chain Guard', emoji:'🛡️', desc:'Gaji manager -15% + 1.5% income per level' },
+  { id:'lab',   name:'Hash Lab',    emoji:'🔬', desc:'Biaya riset -10% + 1.5% income per level' }
+];
+
+var CARD_CATALOG = [
+  { id:'c1',  name:'Rig Pemula',   emoji:'⛏️', rarity:'common',    bonus:0.02 },
+  { id:'c2',  name:'Kipas Angin',  emoji:'🌀', rarity:'common',    bonus:0.02 },
+  { id:'c3',  name:'PSU Hemat',    emoji:'🔌', rarity:'common',    bonus:0.02 },
+  { id:'c4',  name:'RTX Mining',   emoji:'🎮', rarity:'rare',      bonus:0.05 },
+  { id:'c5',  name:'ASIC Turbo',   emoji:'⚙️', rarity:'rare',      bonus:0.05 },
+  { id:'c6',  name:'Cooling Tower',emoji:'❄️', rarity:'rare',      bonus:0.05 },
+  { id:'c7',  name:'Server Rack',  emoji:'🗄️', rarity:'epic',      bonus:0.10 },
+  { id:'c8',  name:'Solar Farm',   emoji:'☀️', rarity:'epic',      bonus:0.10 },
+  { id:'c9',  name:'Quantum Chip', emoji:'🧠', rarity:'epic',      bonus:0.10 },
+  { id:'c10', name:'Dragon Rig',   emoji:'🐉', rarity:'legendary', bonus:0.20 },
+  { id:'c11', name:'Moon Base',    emoji:'🌕', rarity:'legendary', bonus:0.20 },
+  { id:'c12', name:'Satoshi Core', emoji:'👑', rarity:'legendary', bonus:0.25 }
+];
+
+var PACKS = {
+  basic: { id:'basic', name:'Basic Pack', cost:8,  count:1, desc:'1 kartu acak' },
+  pro:   { id:'pro',   name:'Pro Pack',   cost:35, count:5, desc:'5 kartu, minimal 1 Rare+' }
+};
+
+var QUESTS = [
+  { id:'upgrade', emoji:'⬆️', label:'Upgrade rig 3×',    target:3, reward:6 },
+  { id:'order',   emoji:'📦', label:'Penuhi 2 order',     target:2, reward:5 },
+  { id:'pvp',     emoji:'⚔️', label:'Main PvP 1×',        target:1, reward:3 },
+  { id:'hire',    emoji:'🧑‍💼', label:'Rekrut 1 manager',  target:1, reward:4 }
+];
+
+var BOT_NAMES = ['CryptoKing','HashLord','MinerX','BlockRaja','SatoshiJr','EthWhale','DogeArmy','NodeNinja','ChainBoss','PoolMaster','GPUHunter','AlphaRig'];
+
+var TABS = [
+  { id:'mining',   label:'Tambang',   emoji:'⛏️', group:'Inti' },
+  { id:'market',   label:'Market',    emoji:'📈', group:'Inti' },
+  { id:'managers', label:'Manager',   emoji:'🧑‍💼', group:'Inti' },
+  { id:'orders',   label:'Order',     emoji:'📦', group:'Inti' },
+  { id:'research', label:'Riset',     emoji:'🔬', group:'Pertumbuhan' },
+  { id:'guild',    label:'Guild',     emoji:'🛡️', group:'Pertumbuhan' },
+  { id:'pvp',      label:'PvP',       emoji:'⚔️', group:'Pertumbuhan' },
+  { id:'cards',    label:'Kartu',     emoji:'🃏', group:'Pertumbuhan' },
+  { id:'quests',   label:'Misi',      emoji:'🎯', group:'Progres' },
+  { id:'prestige', label:'Prestige',  emoji:'🌟', group:'Progres' },
+  { id:'stats',    label:'Statistik', emoji:'📊', group:'Progres' },
+  { id:'settings', label:'Setelan',   emoji:'⚙️', group:'Progres' }
+];
+
+/* ------------------------------------------------------------------ state */
+function nowMs(){ return Date.now(); }
+
+function dayKey(d){
+  var x = d || new Date();
+  return x.getFullYear() + '-' + String(x.getMonth()+1).padStart(2,'0') + '-' + String(x.getDate()).padStart(2,'0');
+}
+
+function zeroResearch(){
+  return { overclock:0, lean:0, remote:0, hr:0, trading:0, luck:0 };
+}
+
+function defaultState(){
+  var now = nowMs();
+  return {
+    version: SAVE_VERSION,
+    usd: 500,
+    coins: 0,
+    miningFocus: 'BTC',
+    market: {
+      prices: { BTC:62000, ETH:3200, SOL:150, DOGE:0.15 },
+      prev:   { BTC:62000, ETH:3200, SOL:150, DOGE:0.15 }
+    },
+    rigs: [ { uid:'rig_start', type:'alpha', level:1 } ],
+    managers: [],
+    managerPool: [],
+    managerPoolAt: 0,
+    lastSalaryAt: now,
+    salaryDue: false,
+    lastOrderAt: 0,
+    orders: [],
+    research: zeroResearch(),
+    guild: { id:null, level:0, xp:0 },
+    pvp: { rank:1000, wins:0, losses:0, lastAt:0, log:[] },
+    cards: [],
+    prestige: { cores:0, count:0 },
+    quests: { day: dayKey(), progress:{}, claimed:{} },
+    stats: {
+      totalEarned:0, upgrades:0, ordersDone:0, managersHired:0,
+      pvpWins:0, pvpLosses:0, packsOpened:0, prestiges:0, salaryPaid:0, startedAt: now
+    },
+    lastTick: now,
+    lastSaved: 0
+  };
+}
+
+/* runtime-only variables (tidak ikut disimpan) */
+var state = defaultState();
+var activeSaveKey = SAVE_KEY;
+var activeTab = 'mining';
+var dirty = false;
+var lastSaveOk = 0;
+var uidSeq = 1;
+var offlineReport = null;
+var autoBuf = { count:0, spent:0, who:'' };
+var lastAutoToast = 0;
+var toastLast = {};
+
+/* ----------------------------------------------------------- small helpers */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function num(v, fallback){
+  var n = Number(v);
+  return Number.isFinite(n) ? n : (fallback === undefined ? 0 : fallback);
+}
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+function fmt(n, dec){
+  n = num(n, 0);
+  var a = Math.abs(n);
+  if (a >= 1e15) return (n/1e15).toFixed(2) + 'Qa';
+  if (a >= 1e12) return (n/1e12).toFixed(2) + 'T';
+  if (a >= 1e9)  return (n/1e9).toFixed(2) + 'B';
+  if (a >= 1e6)  return (n/1e6).toFixed(2) + 'M';
+  if (a >= 1e3)  return (n/1e3).toFixed(2) + 'K';
+  if (a === 0) return '0';
+  if (a < 1) return n.toFixed(a < 0.01 ? 4 : 2);
+  if (a < 100) return n.toFixed(dec === undefined ? 2 : dec);
+  return n.toFixed(a < 1000 ? 1 : 0);
+}
+function money(n){
+  n = num(n, 0);
+  if (Math.abs(n) >= 1e3) return '$' + fmt(n);
+  return '$' + n.toFixed(2);
+}
+function coinStr(n){ return Math.floor(num(n, 0)).toLocaleString('id-ID'); }
+function pct(n){ return (num(n) * 100).toFixed(n < 0.1 ? 1 : 0) + '%'; }
+
+function fmtCountdown(ms){
+  var total = Math.max(0, Math.ceil(ms / 1000));
+  var h = Math.floor(total / 3600);
+  var m = Math.floor((total % 3600) / 60);
+  var s = total % 60;
+  if (h > 0) return h + 'j ' + m + 'm';
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function fmtDuration(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec / 3600);
+  var m = Math.floor((sec % 3600) / 60);
+  var s = sec % 60;
+  if (h > 0) return h + ' jam ' + m + ' menit';
+  if (m > 0) return m + ' menit ' + s + ' detik';
+  return s + ' detik';
+}
+
+/* ------------------------------------------------------ domain calculations */
+function rigType(id){
+  for (var i = 0; i < RIG_TYPES.length; i++) if (RIG_TYPES[i].id === id) return RIG_TYPES[i];
+  return RIG_TYPES[0];
+}
+function managerRole(m){
+  if (!m) return 'efficiency';
+  if (m.allInOne || m.role === 'allinone') return 'allinone';
+  if (m.autoUpgrade || m.role === 'auto') return 'auto';
+  if (m.role === 'speed' || num(m.speedBonus) > 0) return 'speed';
+  return 'efficiency';
+}
+function isAutoManager(m){
+  var r = managerRole(m);
+  return r === 'auto' || r === 'allinone' || !!m.autoUpgrade || !!m.allInOne;
+}
+function roleDesc(m){
+  var r = managerRole(m);
+  if (r === 'allinone') return 'Auto-upgrade semua rig';
+  if (r === 'auto') return 'Auto-upgrade rig yang dipegang';
+  if (r === 'speed') return '+' + Math.round(num(m.speedBonus) * 100) + '% income rig yang dipegang';
+  return 'Diskon upgrade ' + Math.round((num(m.efficiency, 0.2) || 0.2) * 100) + '% untuk rig yang dipegang';
+}
+function roleShort(m){
+  var r = managerRole(m);
+  if (r === 'speed') return 'Speed +' + Math.round(num(m.speedBonus) * 100) + '%';
+  if (r === 'auto') return 'Auto-Upgrade';
+  if (r === 'allinone') return 'All-in-One';
+  return 'Efisiensi -' + Math.round((num(m.efficiency, 0.2) || 0.2) * 100) + '%';
+}
+
+function researchLevel(id){ return Math.max(0, Math.floor(num(state.research && state.research[id], 0))); }
+function researchCost(def){
+  var lvl = researchLevel(def.id);
+  var cost = def.base * Math.pow(def.growth, lvl);
+  if (state.guild && state.guild.id === 'lab') cost *= 0.9;
+  return Math.max(1, Math.ceil(cost));
+}
+
+function managerEffects(rigId){
+  var speed = 0, eff = 0;
+  for (var i = 0; i < state.managers.length; i++){
+    var m = state.managers[i];
+    if (m.assignedRigId !== rigId) continue;
+    speed += Math.max(0, num(m.speedBonus));
+    eff = Math.max(eff, Math.max(0, num(m.efficiency)));
+  }
+  return { speed: speed, eff: clamp(eff, 0, 0.5) };
+}
+
+function guildIncomeBonus(){
+  var g = state.guild || {};
+  if (!g.id) return 0;
+  var perLvl = g.id === 'neon' ? 0.03 : 0.015;
+  return perLvl * Math.max(0, num(g.level));
+}
+function guildXpNeed(){ return 40 + 40 * Math.max(0, num(state.guild && state.guild.level)); }
+function cardIncomeBonus(){
+  var total = 0;
+  for (var i = 0; i < state.cards.length; i++){
+    var c = cardById(state.cards[i]);
+    if (c) total += c.bonus;
+  }
+  return total;
+}
+function cardById(id){
+  for (var i = 0; i < CARD_CATALOG.length; i++) if (CARD_CATALOG[i].id === id) return CARD_CATALOG[i];
+  return null;
+}
+
+function globalMultiplier(){
+  var m = 1;
+  m *= 1 + 0.10 * researchLevel('overclock');
+  m *= 1 + 0.06 * researchLevel('trading');
+  m *= 1 + guildIncomeBonus();
+  m *= 1 + cardIncomeBonus();
+  m *= 1 + 0.20 * num(state.prestige && state.prestige.cores);
+  return m;
+}
+
+function currentPrice(sym){
+  var p = state.market && state.market.prices ? num(state.market.prices[sym], 0) : 0;
+  if (p > 0) return p;
+  return COINS[sym] ? COINS[sym].price : 1;
+}
+
+function rigIncomePerSec(rig){
+  var t = rigType(rig.type);
+  var base = t.hash * Math.pow(1.2, Math.max(0, rig.level - 1));
+  var px = currentPrice(state.miningFocus);
+  var fx = managerEffects(rig.uid);
+  return base * px * YIELD * (1 + fx.speed) * globalMultiplier();
+}
+
+function incomePerSecond(){
+  var sum = 0;
+  for (var i = 0; i < state.rigs.length; i++) sum += rigIncomePerSec(state.rigs[i]);
+  return sum;
+}
+
+function baseUpgradeCost(rig){
+  var t = rigType(rig.type);
+  var lvl = Math.max(1, num(rig.level, 1));
+  return t.cost * Math.pow(1.16, lvl);
+}
+
+/* Harga yang BENAR-BENAR dibayar: sudah termasuk diskon manager efisiensi
+   (20% default) + riset Lean Ops. */
+function upgradeCost(rig){
+  var cost = baseUpgradeCost(rig);
+  var fx = managerEffects(rig.uid);
+  cost *= (1 - fx.eff);
+  var lean = Math.min(45, researchLevel('lean') * 5);
+  cost *= (1 - lean / 100);
+  return Math.max(1, Math.round(cost * 100) / 100);
+}
+function upgradeDiscountInfo(rig){
+  var fx = managerEffects(rig.uid);
+  var lean = Math.min(45, researchLevel('lean') * 5);
+  return { eff: fx.eff, lean: lean, base: baseUpgradeCost(rig), final: upgradeCost(rig) };
+}
+
+function salaryBasePerMinute(){
+  var total = 0;
+  for (var i = 0; i < state.managers.length; i++) total += Math.max(0, num(state.managers[i].salary));
+  return total;
+}
+function salaryPerMinute(){
+  var total = salaryBasePerMinute();
+  var hr = Math.max(0.5, 1 - 0.08 * researchLevel('hr'));
+  var guildDisc = (state.guild && state.guild.id === 'guard') ? 0.85 : 1;
+  return total * hr * guildDisc;
+}
+
+function prestigeGain(){
+  var rate = incomePerSecond();
+  if (rate < PRESTIGE_MIN) return 0;
+  return Math.max(1, Math.floor(Math.sqrt(rate / 100)));
+}
+function offlineEfficiency(){
+  return clamp(0.50 + 0.20 * researchLevel('remote'), 0.1, 1);
+}
+
+/* -------------------------------------------------------------- UI helpers */
+function setText(sel, text){
+  var el = $(sel);
+  if (el && el.textContent !== text) el.textContent = text;
+}
+
+function updateSaveIndicator(kind){
+  var el = $('#saveIndicator');
+  if (!el) return;
+  if (kind === 'error'){
+    el.className = 'save-pill error';
+    el.textContent = '⚠️ Gagal simpan';
+    return;
+  }
+  if (kind === 'saving'){
+    el.className = 'save-pill saving';
+    el.textContent = '💾 Menyimpan…';
+    return;
+  }
+  el.className = 'save-pill';
+  var t = new Date(lastSaveOk || nowMs());
+  var hh = String(t.getHours()).padStart(2,'0');
+  var mm = String(t.getMinutes()).padStart(2,'0');
+  var ss = String(t.getSeconds()).padStart(2,'0');
+  el.textContent = '💾 Tersimpan ' + hh + ':' + mm + ':' + ss;
+}
+
+function toast(msg, type, key, minGap){
+  var now = nowMs();
+  if (key){
+    var gap = minGap === undefined ? 2500 : minGap;
+    if (toastLast[key] && now - toastLast[key] < gap) return;
+    toastLast[key] = now;
+  }
+  var wrap = $('#toasts');
+  if (!wrap) return;
+  while (wrap.children.length >= 3) wrap.removeChild(wrap.firstChild);
+  var el = document.createElement('div');
+  el.className = 'toast ' + (type || 'info');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(function(){
+    el.classList.add('out');
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+  }, 2800);
+}
+
+function showModal(opts){
+  opts = opts || {};
+  $('#modalTitle').textContent = opts.title || '';
+  $('#modalBody').innerHTML = opts.body || '';
+  var actions = opts.actions || [];
+  $('#modalActions').innerHTML = actions.map(function(a){
+    return '<button class="btn ' + esc(a.cls || 'ghost') + '" data-act="' + esc(a.act || 'closeModal') + '"' +
+      (a.arg !== undefined ? ' data-arg="' + esc(a.arg) + '"' : '') + '>' + (a.label || 'OK') + '</button>';
+  }).join('');
+  $('#modal').classList.remove('hidden');
+}
+function closeModal(){ var m = $('#modal'); if (m) m.classList.add('hidden'); }
+function modalOpen(){ var m = $('#modal'); return m && !m.classList.contains('hidden'); }
+
+function isFormFocused(){
+  var el = document.activeElement;
+  if (!el) return false;
+  var tag = el.tagName;
+  return (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') && !!(el.closest && el.closest('#view,#modal'));
+}
+
+/* ------------------------------------------------------- save / load (v2) */
+function safeParse(str){
+  try { return JSON.parse(str); } catch (e) { return null; }
+}
+
+function findLegacyRaw(){
+  var candidates = [SAVE_KEY].concat(LEGACY_SAVE_KEYS);
+  for (var i = 0; i < candidates.length; i++){
+    var k = candidates[i];
+    if (i > 0 && candidates.indexOf(k) !== i) continue;
+    try {
+      var raw = localStorage.getItem(k);
+      if (!raw) continue;
+      var parsed = safeParse(raw);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)){
+        return { key: k, data: parsed };
+      }
+    } catch (e) { /* localStorage bisa diblokir; abaikan */ }
+  }
+  /* Fallback: cari key lain yang mirip (save dari versi lama dengan key tak dikenal) */
+  try {
+    for (var j = 0; j < localStorage.length; j++){
+      var key = localStorage.key(j);
+      if (!key || key === SAVE_KEY) continue;
+      if (!/miner|crypto|tycoon|cmt/i.test(key)) continue;
+      var p = safeParse(localStorage.getItem(key));
+      if (p && typeof p === 'object' && !Array.isArray(p) &&
+          ('miningFocus' in p || 'managers' in p || 'rigs' in p || 'usd' in p || 'money' in p)){
+        return { key: key, data: p };
+      }
+    }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+
+function migrateRigs(arr){
+  var out = [];
+  if (arr === undefined || arr === null) return null;
+  if (typeof arr === 'number'){
+    for (var n = 0; n < Math.min(MAX_RIGS, Math.max(0, Math.floor(arr))); n++){
+      out.push({ uid:'rig_legacy_' + n, type:'alpha', level:1 });
+    }
+    return out;
+  }
+  if (!Array.isArray(arr)) return null;
+  arr.forEach(function(r, i){
+    if (out.length >= MAX_RIGS) return;
+    if (typeof r === 'number'){
+      out.push({ uid:'rig_legacy_' + i, type:'alpha', level:Math.max(1, Math.floor(r)) });
+      return;
+    }
+    if (!r || typeof r !== 'object') return;
+    var lvl = Math.max(1, Math.floor(num(r.level, num(r.lvl, 1))));
+    var rawType = String(r.type || r.kind || r.rigType || '').toLowerCase();
+    var t = null;
+    for (var k = 0; k < RIG_TYPES.length; k++){
+      var rt = RIG_TYPES[k];
+      if (rawType === rt.id) { t = rt; break; }
+    }
+    if (!t){
+      var nm = String(r.name || r.id || '').toLowerCase();
+      for (var q = 0; q < RIG_TYPES.length; q++){
+        if (nm.indexOf(RIG_TYPES[q].id) >= 0) { t = RIG_TYPES[q]; break; }
+      }
+    }
+    if (!t) t = RIG_TYPES[0];
+    var uid = String(r.uid || r.id || ('rig_legacy_' + i));
+    if (out.some(function(x){ return x.uid === uid; })) uid += '_' + i;
+    out.push({ uid: uid, type: t.id, level: lvl });
+  });
+  return out;
+}
+
+function migrateResearch(old){
+  var r = zeroResearch();
+  if (Array.isArray(old)){
+    old.forEach(function(id){ if (id in r) r[id] = 1; });
+    return r;
+  }
+  if (old && typeof old === 'object'){
+    Object.keys(r).forEach(function(k){
+      var v = old[k];
+      if (v && typeof v === 'object') v = v.level;
+      if (num(v) > 0) r[k] = Math.floor(num(v));
+    });
+  }
+  return r;
+}
+
+function normalizeManager(m, idx){
+  if (typeof m === 'string' && m.trim()){
+    var nm = m.trim();
+    return {
+      id: 'm_legacy_' + (idx || uidSeq++), name: nm, emoji: MANAGER_EMOJIS[(idx || 0) % MANAGER_EMOJIS.length],
+      rarity: 'common', role: 'efficiency', efficiency: 0.2, speedBonus: 0,
+      salary: 10, hireCost: 300, autoUpgrade: false, allInOne: false, assignedRigId: null
+    };
+  }
+  if (!m || typeof m !== 'object') return null;
+  var rarity = String(m.rarity || '').toLowerCase();
+  if (!RARITIES[rarity]) rarity = 'common';
+  var role = String(m.role || '').toLowerCase();
+  if (role === 'all-in-one' || role === 'allinone' || m.allInOne || m.allinone) role = 'allinone';
+  else if (role === 'auto' || role === 'autoupgrade' || m.autoUpgrade || m.auto) role = 'auto';
+  else if (role === 'speed' || num(m.speedBonus) > 0) role = 'speed';
+  else if (role === 'efficiency' || role === 'efisiensi' || num(m.efficiency) > 0 || role === '') role = 'efficiency';
+  else role = 'efficiency';
+  var eff = num(m.efficiency, NaN);
+  if (!Number.isFinite(eff)) eff = role === 'efficiency' ? 0.2 : 0;
+  if (role === 'efficiency' && eff <= 0) eff = 0.2;
+  var spd = num(m.speedBonus, NaN);
+  if (!Number.isFinite(spd)) spd = role === 'speed' ? SPEED_BY_RARITY[rarity] : 0;
+  var sal = num(m.salary, NaN);
+  if (!Number.isFinite(sal)) sal = RARITIES[rarity].salary[0];
+  var hire = num(m.hireCost, NaN);
+  if (!Number.isFinite(hire)) hire = RARITIES[rarity].hire[0];
+  var id = m.id !== undefined ? String(m.id) : String(m.uid !== undefined ? m.uid : ('m_legacy_' + (idx || uidSeq++)));
+  return {
+    id: id,
+    name: String(m.name || m.nama || 'Manager'),
+    emoji: m.emoji || ROLE_EMOJI[role] || '🧑‍💼',
+    rarity: rarity,
+    role: role,
+    efficiency: clamp(eff, 0, 0.5),
+    speedBonus: Math.max(0, spd),
+    salary: Math.max(0, sal),
+    hireCost: Math.max(0, hire),
+    autoUpgrade: !!(m.autoUpgrade || m.auto || role === 'auto' || role === 'allinone'),
+    allInOne: !!(m.allInOne || m.allinone || role === 'allinone'),
+    assignedRigId: m.assignedRigId || m.rigId || m.assignedTo || null
+  };
+}
+
+function migrateGuild(old){
+  var g = { id:null, level:0, xp:0 };
+  if (typeof old === 'string'){
+    for (var i = 0; i < GUILDS.length; i++) if (GUILDS[i].id === old || GUILDS[i].name === old) g.id = GUILDS[i].id;
+    if (g.id) g.level = 1;
+    return g;
+  }
+  if (old && typeof old === 'object'){
+    var gid = old.id || old.guildId || null;
+    if (typeof gid === 'string'){
+      var found = null;
+      for (var j = 0; j < GUILDS.length; j++){
+        if (GUILDS[j].id === gid || GUILDS[j].name === gid) found = GUILDS[j].id;
+      }
+      if (found) { g.id = found; g.level = Math.max(1, Math.floor(num(old.level, 1))); g.xp = Math.max(0, num(old.xp, 0)); }
+    } else if (old.joined && old.name){
+      for (var k = 0; k < GUILDS.length; k++) if (GUILDS[k].name === old.name) g.id = GUILDS[k].id;
+      if (g.id){ g.level = Math.max(1, Math.floor(num(old.level, 1))); g.xp = Math.max(0, num(old.xp, 0)); }
+    }
+  }
+  return g;
+}
+
+function migratePvp(old){
+  var p = { rank:1000, wins:0, losses:0, lastAt:0, log:[] };
+  if (old && typeof old === 'object'){
+    p.rank = Math.max(0, num(old.rank, 1000));
+    p.wins = Math.max(0, num(old.wins, 0));
+    p.losses = Math.max(0, num(old.losses, 0));
+    p.lastAt = num(old.lastAt, 0);
+    if (Array.isArray(old.log)) p.log = old.log.filter(function(x){ return x && typeof x === 'object' && x.text; }).slice(0,5);
+  }
+  return p;
+}
+
+function normalizeOrder(o, i){
+  if (!o || typeof o !== 'object') return null;
+  var cost = Math.max(1, num(o.cost, num(o.price, 25)));
+  var reward = Math.max(1, num(o.rewardCoins, num(o.reward, 5)));
+  var exp = num(o.expiresAt, nowMs() + 6 * 60000);
+  if (exp <= 0) exp = nowMs() + 6 * 60000;
+  return {
+    id: String(o.id || ('ord_legacy_' + i)),
+    title: String(o.title || o.name || 'Kontrak Pasokan'),
+    cost: Math.round(cost),
+    rewardCoins: Math.round(reward),
+    expiresAt: exp
+  };
+}
+
+function migrateQuests(old){
+  var q = { day: dayKey(), progress:{}, claimed:{} };
+  if (old && typeof old === 'object'){
+    if (typeof old.day === 'string') q.day = old.day;
+    if (old.progress && typeof old.progress === 'object'){
+      Object.keys(old.progress).forEach(function(k){ q.progress[k] = Math.max(0, num(old.progress[k])); });
+    }
+    if (old.claimed && typeof old.claimed === 'object'){
+      Object.keys(old.claimed).forEach(function(k){ if (old.claimed[k]) q.claimed[k] = true; });
+    }
+  }
+  return q;
+}
+
+function migratePrestige(old){
+  var p = { cores:0, count:0 };
+  if (typeof old === 'number'){ p.cores = Math.max(0, Math.floor(old)); p.count = p.cores > 0 ? 1 : 0; }
+  else if (old && typeof old === 'object'){
+    p.cores = Math.max(0, Math.floor(num(old.cores, num(old.points, num(old.multiplier, 0)))));
+    p.count = Math.max(0, Math.floor(num(old.count, 0)));
+  }
+  return p;
+}
+
+/* Bangun state v2 dari save lama (bisa file lama dengan bentuk berbeda). */
+function migrateSave(old){
+  var d = defaultState();
+  if (!old || typeof old !== 'object') return d;
+  var s = d;
+
+  s.usd = Math.max(0, num(old.usd, num(old.money, num(old.dollars, num(old.balance, d.usd)))));
+  s.coins = Math.max(0, num(old.coins, num(old.gems, num(old.tokens, 0))));
+
+  if (typeof old.miningFocus === 'string'){
+    var mf = old.miningFocus.toUpperCase();
+    if (COINS[mf]) s.miningFocus = mf;
+  }
+
+  if (old.market && typeof old.market === 'object'){
+    var src = old.market.prices && typeof old.market.prices === 'object' ? old.market.prices : old.market;
+    Object.keys(COINS).forEach(function(sym){
+      var p = num(src[sym], NaN);
+      if (Number.isFinite(p) && p > 0) s.market.prices[sym] = p;
+      var pv = old.market.prev && typeof old.market.prev === 'object' ? num(old.market.prev[sym], NaN) : NaN;
+      s.market.prev[sym] = Number.isFinite(pv) && pv > 0 ? pv : s.market.prices[sym];
+    });
+  }
+
+  var rigs = migrateRigs(old.rigs);
+  if (rigs !== null) s.rigs = rigs;
+
+  var usedIds = {};
+  s.managers = (Array.isArray(old.managers) ? old.managers : []).map(function(m, i){ return normalizeManager(m, i); })
+    .filter(function(m){
+      if (!m) return false;
+      if (usedIds[m.id]) m.id += '_' + Object.keys(usedIds).length;
+      usedIds[m.id] = true;
+      return true;
+    }).slice(0, MAX_MANAGERS + 4);
+
+  /* manager lama yang belum punya rig / rig sudah hilang → lepas */
+  s.managers.forEach(function(m){
+    if (m.assignedRigId && !s.rigs.some(function(r){ return r.uid === m.assignedRigId; })) m.assignedRigId = null;
+  });
+
+  var poolSrc = Array.isArray(old.managerPool) ? old.managerPool : (Array.isArray(old.pool) ? old.pool : []);
+  s.managerPool = poolSrc.map(function(m, i){ return normalizeManager(m, i); }).filter(Boolean).slice(0, 6);
+  s.managerPoolAt = num(old.managerPoolAt, num(old.poolRefreshedAt, 0));
+  s.lastSalaryAt = num(old.lastSalaryAt, nowMs());
+  s.salaryDue = !!old.salaryDue;
+  s.lastOrderAt = num(old.lastOrderAt, 0);
+
+  s.orders = (Array.isArray(old.orders) ? old.orders : []).map(normalizeOrder).filter(Boolean).slice(0, 5);
+  s.research = migrateResearch(old.research);
+  s.guild = migrateGuild(old.guild);
+  s.pvp = migratePvp(old.pvp);
+
+  s.cards = (Array.isArray(old.cards) ? old.cards : []).map(function(c){
+    if (typeof c === 'string') return c;
+    if (c && typeof c === 'object') return String(c.id || c.cardId || '');
+    return '';
+  }).filter(function(id, i, arr){ return id && cardById(id) && arr.indexOf(id) === i; });
+
+  s.prestige = migratePrestige(old.prestige);
+  s.quests = migrateQuests(old.quests);
+
+  if (old.stats && typeof old.stats === 'object'){
+    Object.keys(d.stats).forEach(function(k){
+      if (old.stats[k] !== undefined) s.stats[k] = Math.max(0, num(old.stats[k], d.stats[k]));
+    });
+  }
+
+  s.lastTick = num(old.lastTick, nowMs());
+  s.lastSaved = num(old.lastSaved, num(old.lastSave, 0));
+  s.version = SAVE_VERSION;
+  return s;
+}
+
+function loadGame(){
+  var found = findLegacyRaw();
+  if (!found){
+    activeSaveKey = SAVE_KEY;
+    return { state: defaultState(), loaded:false };
+  }
+  activeSaveKey = found.key || SAVE_KEY;
+  try {
+    return { state: migrateSave(found.data), loaded:true };
+  } catch (e){
+    console.warn('Save lama tidak bisa dibaca, memulai game baru.', e);
+    activeSaveKey = SAVE_KEY;
+    return { state: defaultState(), loaded:false };
+  }
+}
+
+function saveGame(showSaving){
+  try {
+    if (showSaving) updateSaveIndicator('saving');
+    state.version = SAVE_VERSION;
+    state.lastSaved = nowMs();
+    var json = JSON.stringify(state);
+    localStorage.setItem(SAVE_KEY, json);
+    if (activeSaveKey && activeSaveKey !== SAVE_KEY) localStorage.setItem(activeSaveKey, json);
+    lastSaveOk = nowMs();
+    dirty = false;
+    updateSaveIndicator('saved');
+    return true;
+  } catch (e){
+    updateSaveIndicator('error');
+    return false;
+  }
+}
+
+/* ============================================================================
+   RENDER
+============================================================================ */
+function coinChange(sym){
+  var p = currentPrice(sym);
+  var prev = num(state.market.prev && state.market.prev[sym], p);
+  if (!(prev > 0)) return 0;
+  return (p - prev) / prev * 100;
+}
+
+function renderHeader(){
+  setText('#resUsd', money(state.usd));
+  setText('#resRate', money(incomePerSecond()) + '/s');
+  setText('#resCoins', coinStr(state.coins));
+  setText('#resSalary', money(salaryPerMinute()) + '/mnt');
+}
+
+function buildTabs(){
+  var nav = $('#tabs');
+  if (!nav) return;
+  var html = '', lastGroup = '';
+  TABS.forEach(function(t){
+    if (t.group !== lastGroup){
+      html += '<span class="tab-group">' + esc(t.group) + '</span>';
+      lastGroup = t.group;
+    }
+    html += '<button class="tab" id="tab-' + t.id + '" data-act="tab" data-arg="' + t.id + '"><span>' + t.emoji + '</span>' + esc(t.label) + '</button>';
+  });
+  nav.innerHTML = html;
+}
+
+function renderTabsActive(){
+  $all('#tabs .tab').forEach(function(btn){
+    btn.classList.toggle('active', btn.dataset.arg === activeTab);
+  });
+}
+
+function renderTab(){
+  var view = $('#view');
+  if (!view) return;
+  var fn = RENDERERS[activeTab] || renderMining;
+  view.innerHTML = fn();
+  updateCountdowns();
+}
+
+function updateCountdowns(){
+  $all('[data-until]').forEach(function(el){
+    var until = num(el.dataset.until, 0);
+    var left = until - nowMs();
+    if (left <= 0){
+      el.textContent = el.dataset.done || '00:00';
+    } else {
+      el.textContent = fmtCountdown(left);
+    }
+  });
+}
+
+function softRender(){
+  renderHeader();
+  if (modalOpen() || isFormFocused()) return;
+  if (activeTab === 'settings') return; /* hindari textarea import ke-reset */
+  renderTab();
+}
+
+/* ------------------------------------------------------------------ mining */
+function renderMining(){
+  var rate = incomePerSecond();
+  var focus = state.miningFocus;
+  var fx = COINS[focus] || COINS.BTC;
+  var price = currentPrice(focus);
+  var chg = coinChange(focus);
+  var fx_ = managerEffects; /* noop alias keep */
+  var h = '';
+
+  h += '<section class="card hero">';
+  h += '<div class="row between top"><div><div class="label">Income Sekarang</div>' +
+       '<div class="big-rate">' + money(rate) + '<small>/s</small></div>' +
+       '<div class="sub">Market tick tiap ' + MARKET_TICK_SECONDS + ' detik · <b class="green">+' + money(rate * MARKET_TICK_SECONDS) + '</b> / tick</div></div>' +
+       '<div class="right"><span class="badge green">' + fx.emoji + ' ' + focus + '</span><div class="sub" style="margin-top:5px">' + money(price) + '</div></div></div>';
+  h += '<div class="seg">';
+  Object.keys(COINS).forEach(function(sym){
+    var c = COINS[sym], p = currentPrice(sym), ch = coinChange(sym);
+    h += '<button class="seg-btn ' + (sym === focus ? 'active' : '') + '" data-act="focus" data-arg="' + sym + '">' +
+         '<b>' + c.emoji + ' ' + sym + '</b><span>' + money(p) + '</span>' +
+         '<i class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '▲' : '▼') + ' ' + Math.abs(ch).toFixed(2) + '%</i></button>';
+  });
+  h += '</div>';
+  h += '<div class="hint">Semua rig menambang <b>' + fx.name + ' (' + focus + ')</b>. Income = hashrate × harga coin × bonus riset/guild/kartu/prestige.</div>';
+  h += '</section>';
+
+  h += '<div class="section-title">Rig Kamu <span>' + state.rigs.length + '/' + MAX_RIGS + ' slot</span></div>';
+  if (!state.rigs.length){
+    h += '<div class="card empty">Belum punya rig. Beli rig pertamamu di bawah 👇</div>';
+  }
+  state.rigs.forEach(function(rig){
+    var t = rigType(rig.type);
+    var inc = rigIncomePerSec(rig);
+    var info = upgradeDiscountInfo(rig);
+    var cost = info.final;
+    var disc = info.base > 0 ? Math.max(0, 1 - cost / info.base) : 0;
+    var assignees = state.managers.filter(function(m){ return m.assignedRigId === rig.uid; });
+    var autoOn = assignees.some(isAutoManager);
+    var effOn = assignees.some(function(m){ return num(m.efficiency) > 0; });
+    var canAfford = state.usd >= cost;
+
+    h += '<article class="card rig-card">';
+    h += '<div class="row between"><div class="rig-title"><span class="big-emoji">' + t.emoji + '</span>' +
+         '<div><b>' + esc(t.name) + '</b><small>Level ' + rig.level + (autoOn ? ' · <span class="auto-tag">🤖 auto-upgrade</span>' : '') + '</small></div></div>' +
+         '<div class="right"><b class="green">' + money(inc) + '/s</b><small>' + money(inc * MARKET_TICK_SECONDS) + ' / tick</small></div></div>';
+
+    h += '<div class="chips">';
+    if (assignees.length){
+      assignees.forEach(function(m){
+        h += '<span class="chip c-' + m.rarity + '">' + m.emoji + ' ' + esc(m.name) + ' · ' + esc(roleShort(m)) +
+             ' <button class="chip-x" data-act="unassign" data-arg="' + esc(m.id) + '" aria-label="Lepas manager">✕</button></span>';
+      });
+    } else {
+      h += '<span class="muted small">Belum ada manager di rig ini</span>';
+    }
+    h += '</div>';
+
+    h += '<div class="row gap">';
+    h += '<select class="select" data-change="assign-rig" data-arg="' + esc(rig.uid) + '" aria-label="Pasang manager ke rig" ' + (state.managers.length ? '' : 'disabled') + '>';
+    h += '<option value="">' + (state.managers.length ? '➕ Pasang manager…' : 'Belum ada manager') + '</option>';
+    state.managers.filter(function(m){ return m.assignedRigId !== rig.uid; }).forEach(function(m){
+      h += '<option value="' + esc(m.id) + '">' + m.emoji + ' ' + esc(m.name) + ' · ' + esc(roleShort(m)) + '</option>';
+    });
+    h += '</select>';
+    h += '<button class="btn primary up-btn ' + (canAfford ? '' : 'cant') + '" data-act="upgrade" data-arg="' + esc(rig.uid) + '">' +
+         '<span class="up-line">⬆️ Lv.' + (rig.level + 1) + ' · ' + money(cost) +
+         (disc > 0.001 ? ' <s>' + money(info.base) + '</s>' : '') + '</span></button>';
+    h += '</div>';
+
+    if (disc > 0.001){
+      var parts = [];
+      if (effOn) parts.push('efisiensi manager −' + Math.round(info.eff * 100) + '%');
+      if (info.lean > 0) parts.push('Lean Ops −' + info.lean + '%');
+      h += '<div class="discount-note">💸 Harga normal ' + money(info.base) + ' → bayar <b>' + money(cost) + '</b> (hemat ' +
+           Math.round(disc * 100) + '%: ' + parts.join(', ') + ')</div>';
+    }
+    h += '</article>';
+  });
+
+  h += '<div class="section-title">Beli Rig Baru <span>harga tetap</span></div>';
+  h += '<div class="grid shop">';
+  RIG_TYPES.forEach(function(t){
+    var owned = state.rigs.filter(function(r){ return r.type === t.id; }).length;
+    var ok = state.usd >= t.cost && state.rigs.length < MAX_RIGS;
+    h += '<div class="card shop-card">' +
+         '<div class="row between"><b>' + t.emoji + ' ' + t.name + '</b>' + (owned ? '<span class="badge">' + owned + '×</span>' : '') + '</div>' +
+         '<small>Hash ' + fmt(t.hash) + ' TH/s · ≈ <b class="green">' + money(t.hash * price * YIELD * globalMultiplier()) + '/s</b> @' + focus + '</small>' +
+         '<button class="btn ' + (ok ? 'primary' : 'cant') + '" data-act="buyrig" data-arg="' + t.id + '">Beli · ' + money(t.cost) + '</button>' +
+         '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+/* ------------------------------------------------------------------ market */
+function renderMarket(){
+  var h = '';
+  h += '<section class="card hero"><div class="label">Market Crypto</div>' +
+       '<div class="hint" style="margin-top:4px">Harga bergerak tiap <b>' + MARKET_TICK_SECONDS + ' detik</b>. Coin fokus menentukan harga jual hasil tambang semua rig.</div></section>';
+  Object.keys(COINS).forEach(function(sym){
+    var c = COINS[sym], p = currentPrice(sym), ch = coinChange(sym), active = state.miningFocus === sym;
+    var perHash = p * YIELD * globalMultiplier();
+    h += '<article class="card"><div class="row between">' +
+         '<div class="row"><span class="big-emoji">' + c.emoji + '</span><div><b>' + c.name + '</b><small> · ' + sym + '</small><div class="sub muted small">≈ ' + money(perHash) + '/s per 1 TH/s</div></div></div>' +
+         '<div class="right"><b class="' + (ch >= 0 ? 'green' : 'red') + '">' + money(p) + '</b><div class="small ' + (ch >= 0 ? 'green' : 'red') + '">' + (ch >= 0 ? '▲' : '▼') + ' ' + Math.abs(ch).toFixed(2) + '%</div></div></div>' +
+         '<div class="row between" style="margin-top:9px"><span class="badge ' + (active ? 'green' : '') + '">' + (active ? '✓ Sedang ditambang' : 'Harga dasar ' + money(c.price)) + '</span>' +
+         '<button class="btn small ' + (active ? '' : 'primary') + '" data-act="focus" data-arg="' + sym + '" ' + (active ? 'disabled' : '') + '>' + (active ? 'Fokus aktif' : '⛏️ Jadikan fokus') + '</button></div></article>';
+  });
+  h += '<div class="hint">💡 Income di header ($/s) dihitung dari harga saat ini dan interval market tick 4 detik: ' +
+       '<b>penghasilan per tick = $/s × 4</b>.</div>';
+  return h;
+}
+
+/* ---------------------------------------------------------------- managers */
+function renderManagers(){
+  var poolLeft = Math.max(0, (state.managerPoolAt || 0) + POOL_REFRESH_MS - nowMs());
+  var salary = salaryPerMinute();
+  var h = '';
+
+  h += '<section class="card hero">';
+  h += '<div class="row between top"><div><div class="label">Tim Manager</div>' +
+       '<div class="big-rate">' + state.managers.length + '<small>/' + MAX_MANAGERS + ' manager</small></div></div>' +
+       '<div class="right"><span class="badge ' + (state.salaryDue ? 'red' : 'green') + '">' + (state.salaryDue ? '⚠️ Gaji tertunda' : '💼 Gaji lunas') + '</span></div></div>';
+  h += '<div class="hint warn-hint">💼 Biaya operasional: <b>' + money(salary) + '/menit</b> · dipotong otomatis tiap 60 dtk <b>hanya jika saldo cukup</b>. Saldo tidak akan pernah minus.</div>';
+  h += '<div class="row between" style="margin-top:9px"><div class="hint" style="margin:0">🔄 Refresh otomatis dalam <b data-until="' + ((state.managerPoolAt || 0) + POOL_REFRESH_MS) + '" data-done="00:00">–</b></div>' +
+       '<button class="btn primary small" data-act="refreshPool">🔄 Refresh</button></div>';
+  h += '</section>';
+
+  h += '<div class="section-title">Pool Manager <span>gratis · 4 kandidat</span></div>';
+  if (!state.managerPool.length){
+    h += '<div class="card empty">Pool kosong. Tekan 🔄 Refresh untuk mencari kandidat.</div>';
+  } else {
+    state.managerPool.forEach(function(m){
+      var can = state.usd >= m.hireCost && state.managers.length < MAX_MANAGERS;
+      h += '<article class="card plan-card">' +
+           '<div class="row between"><div class="row"><span class="big-emoji">' + (m.emoji || '🧑‍💼') + '</span>' +
+           '<div><b>' + esc(m.name) + '</b><div class="meta" style="margin:4px 0 0"><span class="badge" style="color:' + RARITIES[m.rarity].color + ';border-color:' + RARITIES[m.rarity].color + '55">' + RARITIES[m.rarity].label + '</span>' +
+           '<span class="badge purple">' + ROLE_EMOJI[managerRole(m)] + ' ' + ROLE_LABEL[managerRole(m)] + '</span></div></div></div></div>' +
+           '<div class="desc">' + esc(roleDesc(m)) + '</div>' +
+           '<div class="foot"><span class="small muted">Gaji <b class="gold">' + money(m.salary) + '/mnt</b>' + (state.managers.length >= MAX_MANAGERS ? ' · slot penuh' : '') + '</span>' +
+           '<button class="btn ' + (can ? 'primary' : 'cant') + '" data-act="hire" data-arg="' + esc(m.id) + '">Rekrut · ' + money(m.hireCost) + '</button></div>' +
+           '</article>';
+    });
+  }
+
+  h += '<div class="section-title">Manager Saya <span>' + state.managers.length + ' aktif</span></div>';
+  if (!state.managers.length){
+    h += '<div class="card empty">Belum ada manager. Rekrut dari pool di atas, lalu pasang ke rig.</div>';
+  }
+  state.managers.forEach(function(m){
+    var rig = state.rigs.filter(function(r){ return r.uid === m.assignedRigId; })[0];
+    var role = managerRole(m);
+    h += '<article class="card plan-card">' +
+         '<div class="row between"><div class="row"><span class="big-emoji">' + (m.emoji || '🧑‍💼') + '</span>' +
+         '<div><b>' + esc(m.name) + '</b><div class="meta" style="margin:4px 0 0"><span class="badge" style="color:' + RARITIES[m.rarity].color + ';border-color:' + RARITIES[m.rarity].color + '55">' + RARITIES[m.rarity].label + '</span>' +
+         '<span class="badge purple">' + ROLE_EMOJI[role] + ' ' + ROLE_LABEL[role] + '</span>' + (isAutoManager(m) ? '<span class="badge gold">🤖 auto</span>' : '') + '</div></div></div></div>' +
+         '<div class="desc">' + esc(roleDesc(m)) + ' · Gaji <b class="gold">' + money(m.salary) + '/mnt</b></div>' +
+         (rig
+           ? '<div class="hint" style="margin:0 0 8px">📌 Ditugaskan ke <b>' + rigType(rig.type).emoji + ' ' + esc(rigType(rig.type).name) + ' Lv.' + rig.level + '</b></div>'
+           : '<div class="hint" style="margin:0 0 8px">📌 Belum ditugaskan — pilih rig di bawah.</div>') +
+         '<div class="row gap">' +
+         '<select class="select" data-change="assign-mgr" data-arg="' + esc(m.id) + '" aria-label="Pilih rig untuk manager">' +
+         '<option value="">' + (rig ? '— Lepas dari rig —' : '— Pilih rig —') + '</option>' +
+         state.rigs.map(function(r){
+           var tt = rigType(r.type);
+           return '<option value="' + esc(r.uid) + '"' + (r.uid === m.assignedRigId ? ' selected' : '') + '>' + tt.emoji + ' ' + esc(tt.name) + ' Lv.' + r.level + '</option>';
+         }).join('') +
+         '</select>' +
+         (rig ? '<button class="btn small ghost" data-act="unassign" data-arg="' + esc(m.id) + '">✕ Lepas</button>' : '') +
+         '</div>' +
+         '</article>';
+  });
+  return h;
+}
+
+/* ------------------------------------------------------------------ orders */
+function orderTimeLeft(o){ return Math.max(0, o.expiresAt - nowMs()); }
+
+function renderOrders(){
+  var h = '';
+  h += '<section class="card hero"><div class="label">Order & Kontrak</div>' +
+       '<div class="hint" style="margin-top:4px">Penuhi order untuk mendapatkan 🪙 Koin. Order kedaluwarsa dalam 6 menit dan otomatis diganti (maks 3 slot).</div></section>';
+  if (!state.orders.length){
+    h += '<div class="card empty">Belum ada order. Order baru akan masuk otomatis.</div>';
+  }
+  state.orders.forEach(function(o){
+    var can = state.usd >= o.cost;
+    var reward = Math.round(o.rewardCoins * (1 + 0.10 * researchLevel('luck')));
+    h += '<article class="card plan-card">' +
+         '<div class="row between"><div><b>📦 ' + esc(o.title) + '</b><div class="small muted">Sisa waktu <b data-until="' + o.expiresAt + '" data-done="Kadaluarsa">–</b></div></div>' +
+         '<span class="badge gold">+' + reward + ' 🪙</span></div>' +
+         '<div class="foot"><span class="small">Biaya: <b class="' + (can ? 'green' : 'red') + '">' + money(o.cost) + '</b></span>' +
+         '<button class="btn ' + (can ? 'primary' : 'cant') + '" data-act="order" data-arg="' + esc(o.id) + '">✅ Penuhi</button></div>' +
+         '</article>';
+  });
+  h += '<div class="hint">🪙 Koin dipakai untuk Riset, Kartu, dan kontribusi Guild.</div>';
+  return h;
+}
+
+/* ---------------------------------------------------------------- research */
+function renderResearch(){
+  var h = '<section class="card hero"><div class="label">Riset & Teknologi</div>' +
+          '<div class="hint" style="margin-top:4px">Belanja 🪙 Koin untuk bonus permanen (kecuali saat Prestige).</div></section>';
+  RESEARCH.forEach(function(def){
+    var lvl = researchLevel(def.id);
+    var maxed = lvl >= def.max;
+    var cost = researchCost(def);
+    var can = !maxed && state.coins >= cost;
+    var effect = '';
+    if (def.id === 'overclock') effect = '+' + Math.round(lvl * 10) + '% income';
+    else if (def.id === 'trading') effect = '+' + Math.round(lvl * 6) + '% income';
+    else if (def.id === 'lean') effect = '-' + Math.min(45, lvl * 5) + '% biaya upgrade';
+    else if (def.id === 'remote') effect = 'offline ' + Math.round(offlineEfficiency() * 100) + '%';
+    else if (def.id === 'hr') effect = '-' + Math.round(lvl * 8) + '% gaji manager';
+    else if (def.id === 'luck') effect = '+' + Math.round(lvl * 10) + '% reward';
+    h += '<article class="card plan-card">' +
+         '<div class="row between"><div class="row"><span class="big-emoji">' + def.emoji + '</span><div><b>' + esc(def.name) + '</b><div class="small muted">' + esc(def.desc) + '</div></div></div>' +
+         '<span class="badge">Lv.' + lvl + '/' + def.max + '</span></div>' +
+         '<div class="foot"><span class="small">Efek sekarang: <b class="cyan">' + (lvl || maxed ? effect : 'belum ada') + '</b>' +
+         (maxed ? ' · <span class="gold">MAX</span>' : ' · biaya <b class="gold">' + cost + ' 🪙</b>') + '</span>' +
+         (maxed ? '' : '<button class="btn ' + (can ? 'primary' : 'cant') + '" data-act="research" data-arg="' + def.id + '">Riset</button>') +
+         '</div></article>';
+  });
+  return h;
+}
+
+/* ------------------------------------------------------------------- guild */
+function renderGuild(){
+  var g = state.guild || { id:null, level:0, xp:0 };
+  var h = '';
+  if (!g.id){
+    h += '<section class="card hero"><div class="label">Guild</div><div class="hint" style="margin-top:4px">Join guild gratis untuk bonus permanen. Kontribusi 🪙 Koin untuk menaikkan level guild.</div></section>';
+    GUILDS.forEach(function(gu){
+      h += '<article class="card plan-card"><div class="row"><span class="big-emoji">' + gu.emoji + '</span><div><b>' + esc(gu.name) + '</b><div class="desc" style="margin-bottom:0">' + esc(gu.desc) + '</div></div></div>' +
+           '<div class="foot"><span class="small muted">Gratis</span><button class="btn primary" data-act="guildJoin" data-arg="' + gu.id + '">🛡️ Bergabung</button></div></article>';
+    });
+    return h;
+  }
+  var def = GUILDS.filter(function(x){ return x.id === g.id; })[0] || GUILDS[0];
+  var need = guildXpNeed();
+  var pctXp = clamp(g.xp / need, 0, 1);
+  h += '<section class="card hero"><div class="row between top"><div><div class="label">Guild Kamu</div>' +
+       '<div class="big-rate" style="font-size:20px">' + def.emoji + ' ' + esc(def.name) + '</div>' +
+       '<div class="sub">' + esc(def.desc) + '</div></div><span class="badge purple">Lv.' + g.level + '</span></div>' +
+       '<div class="hint" style="margin-top:8px">Bonus income guild: <b class="green">+' + Math.round(guildIncomeBonus() * 100) + '%</b>' +
+       (g.id === 'guard' ? ' · Gaji manager <b class="green">-15%</b>' : '') +
+       (g.id === 'lab' ? ' · Biaya riset <b class="green">-10%</b>' : '') + '</div>' +
+       '<div class="progress" style="margin-top:8px"><i style="width:' + Math.round(pctXp * 100) + '%"></i></div>' +
+       '<div class="small muted" style="margin-top:4px">XP guild ' + Math.floor(g.xp) + ' / ' + need + ' menuju Lv.' + (g.level + 1) + '</div></section>';
+  h += '<div class="section-title">Kontribusi <span>1 🪙 = 2 XP guild</span></div>';
+  h += '<div class="card"><div class="row gap">';
+  [5, 15, 40].forEach(function(amt){
+    var can = state.coins >= amt;
+    h += '<button class="btn ' + (can ? 'primary' : 'cant') + '" data-act="guildDonate" data-arg="' + amt + '">Donasi ' + amt + ' 🪙</button>';
+  });
+  h += '</div><div class="hint">Koin kamu: <b class="gold">' + coinStr(state.coins) + ' 🪙</b></div></div>';
+  h += '<button class="btn ghost small" data-act="guildLeave">Keluar dari guild</button>';
+  return h;
+}
+
+/* --------------------------------------------------------------------- pvp */
+function pvpTier(rank){
+  if (rank >= 1900) return { name:'Master', emoji:'👑', color:'#fbbf24' };
+  if (rank >= 1700) return { name:'Diamond', emoji:'💎', color:'#38bdf8' };
+  if (rank >= 1500) return { name:'Platinum', emoji:'🛡️', color:'#a78bfa' };
+  if (rank >= 1300) return { name:'Gold', emoji:'🥇', color:'#fbbf24' };
+  if (rank >= 1100) return { name:'Silver', emoji:'🥈', color:'#cbd5e1' };
+  return { name:'Bronze', emoji:'🥉', color:'#fb923c' };
+}
+function pvpOpponent(){
+  var rank = num(state.pvp.rank, 1000);
+  var seed = Math.abs(Math.floor(rank) * 7 + num(state.pvp.wins) * 13 + num(state.pvp.losses) * 3) % 100;
+  var mult = 0.70 + (seed / 100) * 0.60;
+  var name = BOT_NAMES[Math.abs(Math.floor(rank / 10) + num(state.pvp.wins) + num(state.pvp.losses)) % BOT_NAMES.length];
+  return { name: name, mult: mult, pow: Math.max(0.1, incomePerSecond() * mult) };
+}
+function renderPvp(){
+  var p = state.pvp;
+  var tier = pvpTier(p.rank);
+  var opp = pvpOpponent();
+  var mine = Math.max(0.1, incomePerSecond());
+  var chance = Math.round(clamp(mine / (mine + opp.pow), 0.10, 0.90) * 100);
+  var cdLeft = Math.max(0, (p.lastAt || 0) + PVP_COOLDOWN_MS - nowMs());
+  var h = '';
+  h += '<section class="card hero"><div class="row between top"><div><div class="label">PvP Arena</div>' +
+       '<div class="big-rate" style="font-size:22px;color:' + tier.color + '">' + tier.emoji + ' ' + tier.name + '</div>' +
+       '<div class="sub">Rank ' + Math.floor(p.rank) + ' · ' + p.wins + ' menang / ' + p.losses + ' kalah</div></div>' +
+       '<div class="right"><span class="badge">⚔️ Cooldown 30 dtk</span></div></div></section>';
+  h += '<article class="card plan-card"><div class="row between"><div class="row"><span class="big-emoji">🥊</span><div><b>Lawan: ' + esc(opp.name) + '</b>' +
+       '<div class="small muted">Kekuatan lawan ≈ <b>' + money(opp.pow) + '/s</b></div></div></div>' +
+       '<div class="right"><div class="small muted">Peluang menang</div><b class="' + (chance >= 50 ? 'green' : 'red') + '">' + chance + '%</b></div></div>' +
+       '<div class="foot"><span class="small muted">Hadiah: 🪙 Koin + rank</span>' +
+       (cdLeft > 0
+         ? '<button class="btn" disabled>⏳ ' + fmtCountdown(cdLeft) + '</button>'
+         : '<button class="btn primary" data-act="pvpFight">⚔️ Lawan!</button>') +
+       '</div></article>';
+  h += '<div class="section-title">Riwayat Pertandingan</div>';
+  if (!p.log.length){
+    h += '<div class="card empty">Belum ada pertandingan. Tantang lawan pertamamu!</div>';
+  } else {
+    h += '<div class="card"><ul class="list-plain">' + p.log.map(function(l){
+      return '<li class="log-item">' + (l.win ? '🏆 ' : '💀 ') + esc(l.text || '') + '</li>';
+    }).join('') + '</ul></div>';
+  }
+  return h;
+}
+
+/* ------------------------------------------------------------------- cards */
+function renderCards(){
+  var unique = state.cards.length;
+  var bonus = cardIncomeBonus();
+  var h = '';
+  h += '<section class="card hero"><div class="row between top"><div><div class="label">Koleksi Kartu</div>' +
+       '<div class="big-rate" style="font-size:22px">' + unique + '<small>/' + CARD_CATALOG.length + ' kartu</small></div>' +
+       '<div class="sub">Bonus income koleksi: <b class="green">+' + Math.round(bonus * 100) + '%</b></div></div>' +
+       '<div class="right"><span class="badge gold">🪙 ' + coinStr(state.coins) + '</span></div></div>';
+  Object.keys(PACKS).forEach(function(pid){
+    var pk = PACKS[pid];
+    var can = state.coins >= pk.cost;
+    h += '<div class="row between" style="margin-top:9px;gap:8px"><span class="small">' + esc(pk.name) + ' · ' + esc(pk.desc) + '</span>' +
+         '<button class="btn small ' + (can ? 'primary' : 'cant') + '" data-act="openPack" data-arg="' + pid + '">Buka · ' + pk.cost + ' 🪙</button></div>';
+  });
+  h += '</section>';
+  h += '<div class="section-title">Album Kartu <span>duplikat = refund koin</span></div>';
+  h += '<div class="card-grid">';
+  CARD_CATALOG.forEach(function(c){
+    var owned = state.cards.indexOf(c.id) >= 0;
+    h += '<div class="mini-card ' + (owned ? 'owned' : 'locked') + ' c-' + c.rarity + '">' +
+         '<span class="mc-emoji">' + (owned ? c.emoji : '❔') + '</span>' +
+         '<span class="mc-name">' + (owned ? esc(c.name) : '???') + '</span>' +
+         '<span class="mc-bonus">' + (owned ? '+' + Math.round(c.bonus * 100) + '% income' : RARITIES[c.rarity].label) + '</span>' +
+         '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+/* ------------------------------------------------------------------ quests */
+function renderQuests(){
+  var h = '<section class="card hero"><div class="label">Misi Harian</div>' +
+          '<div class="hint" style="margin-top:4px">Reset otomatis tiap hari. Selesaikan misi untuk 🪙 Koin.</div></section>';
+  var prog = state.quests.progress || {};
+  var claimed = state.quests.claimed || {};
+  QUESTS.forEach(function(q){
+    var p = Math.min(q.target, Math.floor(num(prog[q.id])));
+    var done = p >= q.target;
+    var isClaimed = !!claimed[q.id];
+    h += '<article class="card quest-card"><div class="row between"><div><b>' + q.emoji + ' ' + esc(q.label) + '</b>' +
+         '<div class="goal">Progres ' + p + '/' + q.target + ' · Hadiah ' + q.reward + ' 🪙</div></div>' +
+         (isClaimed
+           ? '<span class="badge green">✓ Diklaim</span>'
+           : '<button class="btn small ' + (done ? 'primary' : 'cant') + '" data-act="claimQuest" data-arg="' + q.id + '">' + (done ? 'Klaim' : 'Belum selesai') + '</button>') +
+         '</div><div class="progress" style="margin-top:8px"><i style="width:' + Math.round(p / q.target * 100) + '%"></i></div></article>';
+  });
+  return h;
+}
+
+/* ---------------------------------------------------------------- prestige */
+function renderPrestige(){
+  var cores = num(state.prestige.cores);
+  var rate = incomePerSecond();
+  var gain = prestigeGain();
+  var h = '';
+  h += '<section class="card hero"><div class="label">Prestige</div>' +
+       '<div class="big-rate" style="font-size:24px">🌟 ' + cores + ' Core</div>' +
+       '<div class="sub">Multiplier permanen: <b class="green">×' + (1 + 0.2 * cores).toFixed(2) + '</b> (+20% income per Core)</div>' +
+       '<div class="hint">Prestige mereset rig, saldo, koin, order, dan riset. Manager, kartu, dan guild tetap tersimpan.</div>' +
+       '<div class="row between" style="margin-top:10px"><span class="small">Syarat: income minimal <b>' + money(PRESTIGE_MIN) + '/s</b></span>' +
+       '<span class="badge ' + (gain > 0 ? 'gold' : '') + '">' + (gain > 0 ? 'Hadiah +' + gain + ' Core' : 'Belum memenuhi') + '</span></div>' +
+       '<div class="hint">Income sekarang: <b>' + money(rate) + '/s</b></div></section>';
+  h += '<button class="btn primary block" data-act="prestige">🌟 Prestige Sekarang' + (gain > 0 ? ' (+' + gain + ' Core)' : '') + '</button>';
+  return h;
+}
+
+/* ------------------------------------------------------------------- stats */
+function renderStats(){
+  var s = state.stats || {};
+  var items = [
+    ['Total penghasilan', money(s.totalEarned || 0)],
+    ['Income sekarang', money(incomePerSecond()) + '/s'],
+    ['Upgrade rig', fmt(s.upgrades || 0)],
+    ['Order selesai', fmt(s.ordersDone || 0)],
+    ['Manager direkrut', fmt(s.managersHired || 0)],
+    ['Gaji terbayar', money(s.salaryPaid || 0)],
+    ['PvP menang / kalah', fmt(s.pvpWins || 0) + ' / ' + fmt(s.pvpLosses || 0)],
+    ['Pack dibuka', fmt(s.packsOpened || 0)],
+    ['Prestige', fmt(s.prestiges || 0)],
+    ['Kartu unik', state.cards.length + '/' + CARD_CATALOG.length],
+    ['Koin', coinStr(state.coins) + ' 🪙'],
+    ['Gaji per menit', money(salaryPerMinute()) + '/mnt']
+  ];
+  var h = '<section class="card hero"><div class="label">Statistik</div><div class="hint" style="margin-top:4px">Ringkasan progres akunmu.</div></section><div class="stat-grid">';
+  items.forEach(function(it){
+    h += '<div class="stat-box"><span>' + esc(it[0]) + '</span><b>' + it[1] + '</b></div>';
+  });
+  h += '</div>';
+  return h;
+}
+
+/* ----------------------------------------------------------------- settings */
+function renderSettings(){
+  var json = JSON.stringify(state);
+  var h = '';
+  h += '<section class="card hero"><div class="label">Penyimpanan</div>' +
+       '<div class="hint" style="margin-top:4px">Save otomatis tersimpan di browser (localStorage key <code>' + esc(SAVE_KEY) + '</code>) setiap 10 detik dan setiap aksi.' +
+       (activeSaveKey !== SAVE_KEY ? ' Save lama terdeteksi di key <code>' + esc(activeSaveKey) + '</code> dan tetap diperbarui.' : '') + '</div>' +
+       '<div class="row gap" style="margin-top:9px"><button class="btn primary" data-act="saveNow">💾 Simpan Sekarang</button>' +
+       '<span class="badge green" id="settingsSaveBadge">' + (lastSaveOk ? 'Tersimpan ' + new Date(lastSaveOk).toLocaleTimeString('id-ID') : 'Belum tersimpan') + '</span></div></section>';
+
+  h += '<section class="card"><div class="section-title" style="margin-top:0">Ekspor Save</div>' +
+       '<textarea id="exportBox" readonly>' + esc(json) + '</textarea>' +
+       '<div class="row gap" style="margin-top:8px"><button class="btn small primary" data-act="copySave">📋 Salin</button></div></section>';
+
+  h += '<section class="card"><div class="section-title" style="margin-top:0">Impor Save</div>' +
+       '<textarea id="importBox" placeholder="Tempel JSON save di sini…"></textarea>' +
+       '<div class="row gap" style="margin-top:8px"><button class="btn small primary" data-act="importSave">📥 Impor Save</button></div></section>';
+
+  h += '<section class="card" style="border-color:rgba(248,113,113,.35)"><div class="section-title" style="margin-top:0;color:#fca5a5">Zona Bahaya</div>' +
+       '<div class="hint" style="margin-top:0">Reset total menghapus semua progres dan save di browser ini.</div>' +
+       '<button class="btn danger" style="margin-top:9px" data-act="resetConfirm">🗑️ Reset Game</button></section>';
+
+  h += '<div class="hint" style="text-align:center;padding:6px 0 10px">Idle — Crypto Miner Tycoon · v' + SAVE_VERSION + ' · dibuat untuk dimainkan offline</div>';
+  return h;
+}
+
+var RENDERERS = {
+  mining: renderMining,
+  market: renderMarket,
+  managers: renderManagers,
+  orders: renderOrders,
+  research: renderResearch,
+  guild: renderGuild,
+  pvp: renderPvp,
+  cards: renderCards,
+  quests: renderQuests,
+  prestige: renderPrestige,
+  stats: renderStats,
+  settings: renderSettings
+};
+
+function renderAll(){
+  renderHeader();
+  renderTabsActive();
+  renderTab();
+}
+
+/* ============================================================================
+   ACTIONS / ECONOMY
+============================================================================ */
+function pickWeighted(list, weightFn){
+  if (!list.length) return null;
+  var total = 0, i;
+  for (i = 0; i < list.length; i++) total += Math.max(0, weightFn(list[i]));
+  var r = Math.random() * total;
+  for (i = 0; i < list.length; i++){
+    r -= Math.max(0, weightFn(list[i]));
+    if (r <= 0) return list[i];
+  }
+  return list[list.length - 1];
+}
+
+function rollRarity(){
+  var ids = Object.keys(RARITIES);
+  return pickWeighted(ids, function(id){ return RARITIES[id].weight; });
+}
+
+function makeManagerCandidate(){
+  var rarity = rollRarity();
+  var role, r = Math.random();
+  if (rarity === 'common'){
+    role = r < 0.40 ? 'efficiency' : (r < 0.78 ? 'speed' : 'auto');
+  } else if (rarity === 'legendary'){
+    role = r < 0.30 ? 'efficiency' : (r < 0.58 ? 'speed' : (r < 0.78 ? 'auto' : 'allinone'));
+  } else {
+    role = r < 0.32 ? 'efficiency' : (r < 0.62 ? 'speed' : (r < 0.86 ? 'auto' : 'allinone'));
+  }
+  var rar = RARITIES[rarity];
+  var salary = Math.round(rar.salary[0] + Math.random() * (rar.salary[1] - rar.salary[0]));
+  var hire = Math.round((rar.hire[0] + Math.random() * (rar.hire[1] - rar.hire[0])) / 10) * 10;
+  var name = MANAGER_NAMES[Math.floor(Math.random() * MANAGER_NAMES.length)];
+  return {
+    id: 'm_' + nowMs().toString(36) + '_' + (uidSeq++),
+    name: name,
+    emoji: MANAGER_EMOJIS[Math.floor(Math.random() * MANAGER_EMOJIS.length)],
+    rarity: rarity,
+    role: role,
+    /* Manager efisiensi SELALU memberi diskon 20% upgrade untuk rig yang dipegang */
+    efficiency: role === 'efficiency' ? 0.2 : 0,
+    speedBonus: role === 'speed' ? SPEED_BY_RARITY[rarity] : 0,
+    salary: salary,
+    hireCost: hire,
+    autoUpgrade: role === 'auto' || role === 'allinone',
+    allInOne: role === 'allinone',
+    assignedRigId: null
+  };
+}
+
+function refreshManagerPool(auto){
+  state.managerPool = [];
+  for (var i = 0; i < 4; i++) state.managerPool.push(makeManagerCandidate());
+  state.managerPoolAt = nowMs();
+  dirty = true;
+  if (auto){
+    toast('🔄 Pool manager di-refresh otomatis', 'info', 'pool-auto', 6000);
+  } else {
+    toast('🔄 Pool manager di-refresh (gratis)', 'ok', 'pool-manual', 1200);
+    saveGame();
+    softRender();
+  }
+}
+
+function hireManager(candId){
+  var idx = -1;
+  for (var i = 0; i < state.managerPool.length; i++) if (state.managerPool[i].id === candId) { idx = i; break; }
+  if (idx < 0) return;
+  if (state.managers.length >= MAX_MANAGERS){
+    toast('🧑‍💼 Slot manager penuh (' + MAX_MANAGERS + '/' + MAX_MANAGERS + ')', 'warn', 'mgr-full', 2000);
+    return;
+  }
+  var c = state.managerPool[idx];
+  if (state.usd < c.hireCost){
+    toast('💸 Saldo kurang ' + money(c.hireCost - state.usd) + ' untuk merekrut ' + esc(c.name), 'warn', 'no-money', 1200);
+    return;
+  }
+  state.usd -= c.hireCost;
+  state.managerPool.splice(idx, 1);
+  if (state.managers.length === 0) state.lastSalaryAt = nowMs();
+  var hired = JSON.parse(JSON.stringify(c));
+  hired.assignedRigId = null;
+  state.managers.push(hired);
+  state.stats.managersHired = (state.stats.managersHired || 0) + 1;
+  questProgress('hire');
+  toast('🎉 ' + hired.name + ' direkrut! Gaji ' + money(hired.salary) + '/mnt · ' + roleDesc(hired), 'ok', 'hired', 900);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function assignManager(managerId, rigUid){
+  var m = null, r = null, i;
+  for (i = 0; i < state.managers.length; i++) if (state.managers[i].id === managerId) m = state.managers[i];
+  for (i = 0; i < state.rigs.length; i++) if (state.rigs[i].uid === rigUid) r = state.rigs[i];
+  if (!m || !r) return;
+  var prev = m.assignedRigId;
+  m.assignedRigId = rigUid;
+  toast((prev ? '🔁 ' : '🧑‍💼 ') + m.name + ' ditugaskan ke ' + rigType(r.type).name + ' Lv.' + r.level, 'ok', 'assign', 900);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function unassignManager(managerId){
+  var m = null;
+  for (var i = 0; i < state.managers.length; i++) if (state.managers[i].id === managerId) m = state.managers[i];
+  if (!m || !m.assignedRigId) return;
+  m.assignedRigId = null;
+  toast('✂️ ' + m.name + ' dilepas dari rig', 'info', 'unassign', 900);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function paySalaries(){
+  var due = salaryPerMinute();
+  state.lastSalaryAt = nowMs();
+  if (!state.managers.length || due <= 0){ state.salaryDue = false; return; }
+  if (state.usd >= due){
+    state.usd = Math.max(0, state.usd - due);
+    state.salaryDue = false;
+    state.stats.salaryPaid = (state.stats.salaryPaid || 0) + due;
+    toast('💼 Gaji manager dibayar: ' + money(due), 'info', 'salary-paid', 9000);
+  } else {
+    if (!state.salaryDue){
+      toast('⚠️ Saldo kurang untuk gaji ' + money(due) + '/mnt — gaji ditunda, saldo tidak dibuat minus.', 'warn', 'salary-due', 18000);
+    }
+    state.salaryDue = true;
+  }
+  dirty = true;
+}
+
+function performUpgrade(rig, cost, opts){
+  state.usd = Math.max(0, state.usd - cost);
+  rig.level = Math.max(1, Math.floor(num(rig.level, 1))) + 1;
+  state.stats.upgrades = (state.stats.upgrades || 0) + 1;
+  questProgress('upgrade');
+  dirty = true;
+  if (!opts || !opts.auto){
+    saveGame();
+    softRender();
+  }
+}
+
+function manualUpgrade(rigUid){
+  var rig = null;
+  for (var i = 0; i < state.rigs.length; i++) if (state.rigs[i].uid === rigUid) rig = state.rigs[i];
+  if (!rig) return;
+  var cost = upgradeCost(rig);
+  if (state.usd < cost){
+    toast('💸 Saldo kurang ' + money(cost - state.usd) + ' untuk upgrade (' + money(cost) + ')', 'warn', 'no-money', 1200);
+    return;
+  }
+  var info = upgradeDiscountInfo(rig);
+  performUpgrade(rig, cost);
+  toast('⬆️ ' + rigType(rig.type).name + ' → Lv.' + rig.level + ' (−' + money(cost) + ')' +
+        (info.final < info.base ? ' · harga normal ' + money(info.base) : ''), 'ok', 'upgraded', 900);
+}
+
+function buyRig(typeId){
+  var t = null;
+  for (var i = 0; i < RIG_TYPES.length; i++) if (RIG_TYPES[i].id === typeId) t = RIG_TYPES[i];
+  if (!t) return;
+  if (state.rigs.length >= MAX_RIGS){
+    toast('🏗️ Slot rig penuh (' + MAX_RIGS + '/' + MAX_RIGS + ')', 'warn', 'rig-full', 2000);
+    return;
+  }
+  if (state.usd < t.cost){
+    toast('💸 Saldo kurang ' + money(t.cost - state.usd) + ' untuk ' + t.name, 'warn', 'no-money', 1200);
+    return;
+  }
+  state.usd = Math.max(0, state.usd - t.cost);
+  state.rigs.push({ uid:'rig_' + nowMs().toString(36) + '_' + (uidSeq++), type:t.id, level:1 });
+  toast('🏗️ ' + t.name + ' dibeli! ≈ ' + money(t.hash * currentPrice(state.miningFocus) * YIELD * globalMultiplier()) + '/s', 'ok', 'bought', 900);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function buyResearch(id){
+  var def = null;
+  for (var i = 0; i < RESEARCH.length; i++) if (RESEARCH[i].id === id) def = RESEARCH[i];
+  if (!def) return;
+  var lvl = researchLevel(id);
+  if (lvl >= def.max){ toast('🔬 ' + def.name + ' sudah maksimal', 'info', 'res-max', 1500); return; }
+  var cost = researchCost(def);
+  if (state.coins < cost){
+    toast('🪙 Koin kurang ' + (cost - Math.floor(state.coins)) + ' untuk ' + def.name, 'warn', 'no-coins', 1200);
+    return;
+  }
+  state.coins = Math.round(state.coins - cost);
+  state.research[id] = lvl + 1;
+  toast('🔬 ' + def.name + ' → Lv.' + (lvl + 1), 'ok', 'res-bought', 900);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function addOrder(){
+  if (state.orders.length >= 3) return;
+  var now = nowMs();
+  var inc = Math.max(0, incomePerSecond());
+  var tickIncome = inc * MARKET_TICK_SECONDS;
+  var cost;
+  if (tickIncome > 0){
+    cost = tickIncome * (8 + Math.random() * 10); /* sekitar 32–72 detik income */
+  } else {
+    cost = 50 + Math.random() * 100;
+  }
+  cost = Math.round(clamp(cost, 15, Math.max(15, state.usd > 0 ? Math.max(state.usd * 0.6, 15) : 15)));
+  var reward = Math.round(3 + Math.log10(cost + 10) * 1.6 + Math.random() * 2);
+  var titles = ['Pasokan ASIC', 'Kontrak Data Center', 'Upgrade Server', 'Hosting Rig', 'Instalasi Mining', 'Pengiriman GPU'];
+  state.orders.push({
+    id: 'ord_' + now.toString(36) + '_' + (uidSeq++),
+    title: titles[Math.floor(Math.random() * titles.length)],
+    cost: Math.max(10, cost),
+    rewardCoins: clamp(reward, 2, 15),
+    expiresAt: now + 6 * 60 * 1000
+  });
+  state.lastOrderAt = now;
+}
+
+function fulfillOrder(orderId){
+  var o = null, i;
+  for (i = 0; i < state.orders.length; i++) if (state.orders[i].id === orderId) o = state.orders[i];
+  if (!o) return;
+  if (state.usd < o.cost){
+    toast('💸 Saldo kurang ' + money(o.cost - state.usd) + ' untuk order ini', 'warn', 'no-money', 1200);
+    return;
+  }
+  state.usd = Math.max(0, state.usd - o.cost);
+  var reward = Math.round(o.rewardCoins * (1 + 0.10 * researchLevel('luck')));
+  state.coins = Math.round(state.coins + reward);
+  state.stats.ordersDone = (state.stats.ordersDone || 0) + 1;
+  state.orders = state.orders.filter(function(x){ return x.id !== orderId; });
+  questProgress('order');
+  toast('📦 Order selesai: +' + reward + ' 🪙', 'ok', 'order-done', 900);
+  if (state.orders.length < 2) addOrder();
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function joinGuild(gid){
+  var g = null;
+  for (var i = 0; i < GUILDS.length; i++) if (GUILDS[i].id === gid) g = GUILDS[i];
+  if (!g || state.guild.id) return;
+  state.guild = { id: g.id, level: 1, xp: 0 };
+  toast('🛡️ Bergabung dengan ' + g.name + '! ' + g.desc, 'ok', 'guild-join', 1500);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function donateGuild(amount){
+  if (!state.guild.id || !Number.isFinite(amount) || amount <= 0) return;
+  if (state.coins < amount){
+    toast('🪙 Koin kurang ' + (amount - Math.floor(state.coins)) + ' untuk donasi', 'warn', 'no-coins', 1200);
+    return;
+  }
+  state.coins = Math.round(state.coins - amount);
+  state.guild.xp = Math.max(0, num(state.guild.xp)) + amount * 2;
+  var leveled = false, guard = 0;
+  while (state.guild.xp >= guildXpNeed() && guard < 50){
+    state.guild.xp -= guildXpNeed();
+    state.guild.level = Math.max(0, num(state.guild.level)) + 1;
+    leveled = true;
+    guard++;
+  }
+  toast(leveled ? '🛡️ Guild naik ke Lv.' + state.guild.level + '! Bonus income +' + Math.round(guildIncomeBonus() * 100) + '%'
+                : '🛡️ Donasi ' + amount + ' 🪙 → +' + (amount * 2) + ' XP guild', 'ok', 'guild-donate', 1400);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function leaveGuild(){
+  if (!state.guild.id) return;
+  state.guild = { id:null, level:0, xp:0 };
+  toast('👋 Keluar dari guild', 'info', 'guild-leave', 1000);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function pvpFight(){
+  var now = nowMs();
+  var p = state.pvp;
+  if (now - num(p.lastAt) < PVP_COOLDOWN_MS){
+    toast('⏳ Cooldown PvP belum selesai (' + fmtCountdown(num(p.lastAt) + PVP_COOLDOWN_MS - now) + ')', 'info', 'pvp-cd', 1200);
+    return;
+  }
+  p.lastAt = now;
+  var mine = Math.max(0.1, incomePerSecond());
+  var opp = pvpOpponent();
+  var chance = clamp(mine / (mine + opp.pow), 0.10, 0.90);
+  var win = Math.random() < chance;
+  var luck = 1 + 0.10 * researchLevel('luck');
+  if (win){
+    var gain = Math.round((5 + Math.random() * 4) * luck);
+    var rankGain = Math.round(10 + Math.random() * 8);
+    p.rank = Math.max(0, Math.floor(num(p.rank, 1000)) + rankGain);
+    p.wins = Math.max(0, Math.floor(num(p.wins))) + 1;
+    state.coins = Math.round(state.coins + gain);
+    state.stats.pvpWins = (state.stats.pvpWins || 0) + 1;
+    p.log.unshift({ win:true, text:'Menang vs ' + opp.name + ' · +' + gain + ' 🪙 · rank +' + rankGain, at:now });
+    toast('🏆 Menang melawan ' + opp.name + '! +' + gain + ' 🪙 · rank +' + rankGain, 'ok', 'pvp-result', 1000);
+  } else {
+    var lose = 1 + Math.floor(Math.random() * 2);
+    var rankLoss = Math.round(6 + Math.random() * 6);
+    p.rank = Math.max(800, Math.floor(num(p.rank, 1000)) - rankLoss);
+    p.losses = Math.max(0, Math.floor(num(p.losses))) + 1;
+    state.coins = Math.round(state.coins + lose);
+    state.stats.pvpLosses = (state.stats.pvpLosses || 0) + 1;
+    p.log.unshift({ win:false, text:'Kalah vs ' + opp.name + ' · +' + lose + ' 🪙 · rank -' + rankLoss, at:now });
+    toast('💀 Kalah dari ' + opp.name + '. +' + lose + ' 🪙 · rank -' + rankLoss, 'warn', 'pvp-result', 1000);
+  }
+  p.log = p.log.slice(0, 5);
+  questProgress('pvp');
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function rollCard(minRare){
+  var pool = CARD_CATALOG;
+  if (minRare) pool = CARD_CATALOG.filter(function(c){ return c.rarity !== 'common'; });
+  return pickWeighted(pool, function(c){ return RARITIES[c.rarity].weight; });
+}
+
+function showPackModal(got){
+  var rows = got.map(function(g){
+    if (g.dup){
+      return '<div class="pack-row"><span class="chip c-' + g.c.rarity + '">' + g.c.emoji + ' ' + esc(g.c.name) + '</span>' +
+             '<span class="small muted">Duplikat · refund +' + g.refund + ' 🪙</span></div>';
+    }
+    return '<div class="pack-row"><span class="chip c-' + g.c.rarity + '">' + g.c.emoji + ' ' + esc(g.c.name) + '</span>' +
+           '<span class="badge green">BARU · +' + Math.round(g.c.bonus * 100) + '%</span></div>';
+  }).join('');
+  showModal({ title:'🃏 Hasil Buka Pack', body:'<div class="pack-list">' + rows + '</div>', actions:[{ label:'Mantap!', act:'closeModal', cls:'primary' }] });
+}
+
+function openPack(pid){
+  var pk = PACKS[pid];
+  if (!pk) return;
+  if (state.coins < pk.cost){
+    toast('🪙 Koin kurang ' + (pk.cost - Math.floor(state.coins)) + ' untuk ' + pk.name, 'warn', 'no-coins', 1200);
+    return;
+  }
+  state.coins = Math.round(state.coins - pk.cost);
+  state.stats.packsOpened = (state.stats.packsOpened || 0) + 1;
+  var got = [];
+  for (var i = 0; i < pk.count; i++){
+    var c = rollCard(pid === 'pro' && i === pk.count - 1);
+    if (state.cards.indexOf(c.id) >= 0){
+      var refund = Math.max(1, Math.round(c.bonus * 100));
+      state.coins = Math.round(state.coins + refund);
+      got.push({ c:c, dup:true, refund:refund });
+    } else {
+      state.cards.push(c.id);
+      got.push({ c:c, dup:false, refund:0 });
+    }
+  }
+  dirty = true;
+  saveGame();
+  softRender();
+  showPackModal(got);
+}
+
+function ensureQuests(){
+  if (!state.quests || typeof state.quests !== 'object'){
+    state.quests = { day: dayKey(), progress:{}, claimed:{} };
+  }
+  if (!state.quests.progress || typeof state.quests.progress !== 'object') state.quests.progress = {};
+  if (!state.quests.claimed || typeof state.quests.claimed !== 'object') state.quests.claimed = {};
+  if (state.quests.day !== dayKey()) resetQuests();
+}
+function resetQuests(){ state.quests = { day: dayKey(), progress:{}, claimed:{} }; }
+function questProgress(id, n){
+  ensureQuests();
+  state.quests.progress[id] = Math.max(0, Math.floor(num(state.quests.progress[id]))) + (n || 1);
+}
+function claimQuest(id){
+  var q = null;
+  for (var i = 0; i < QUESTS.length; i++) if (QUESTS[i].id === id) q = QUESTS[i];
+  if (!q) return;
+  ensureQuests();
+  if (state.quests.claimed[id]) return;
+  if (Math.floor(num(state.quests.progress[id])) < q.target){
+    toast('🎯 Misi belum selesai', 'info', 'quest-notyet', 1200);
+    return;
+  }
+  state.quests.claimed[id] = true;
+  state.coins = Math.round(state.coins + q.reward);
+  toast('🎯 Misi selesai: +' + q.reward + ' 🪙', 'ok', 'quest-claim', 1200);
+  dirty = true;
+  saveGame();
+  softRender();
+}
+
+function prestigeConfirm(){
+  var rate = incomePerSecond();
+  if (rate < PRESTIGE_MIN){
+    toast('🌟 Butuh income minimal ' + money(PRESTIGE_MIN) + '/s dulu (sekarang ' + money(rate) + '/s)', 'warn', 'prestige-min', 2500);
+    return;
+  }
+  var gain = prestigeGain();
+  var multAfter = 1 + 0.2 * (num(state.prestige.cores) + gain);
+  showModal({
+    title:'🌟 Prestige?',
+    body:'<p>Kamu akan reset <b>rig, saldo, koin, order, dan riset</b>. Manager, kartu, dan guild tetap tersimpan (manager dilepas dari rig).</p>' +
+         '<p>Hadiah: <b class="gold">+' + gain + ' Core</b> → multiplier permanen menjadi <b>×' + multAfter.toFixed(2) + '</b>.</p>',
+    actions:[{ label:'Batal', act:'closeModal', cls:'ghost' }, { label:'Prestige (+' + gain + ' Core)', act:'doPrestige', cls:'primary' }]
+  });
+}
+
+function doPrestige(){
+  var gain = prestigeGain();
+  if (gain <= 0){ closeModal(); return; }
+  state.prestige.cores = num(state.prestige.cores) + gain;
+  state.prestige.count = num(state.prestige.count) + 1;
+  state.stats.prestiges = (state.stats.prestiges || 0) + 1;
+  state.usd = 500;
+  state.coins = 0;
+  state.rigs = [{ uid:'rig_p_' + nowMs().toString(36) + '_' + (uidSeq++), type:'alpha', level:1 }];
+  state.managers.forEach(function(m){ m.assignedRigId = null; });
+  state.research = zeroResearch();
+  state.orders = [];
+  state.lastOrderAt = 0;
+  addOrder();
+  addOrder();
+  resetQuests();
+  state.lastSalaryAt = nowMs();
+  state.salaryDue = false;
+  closeModal();
+  toast('🌟 Prestige! +' + gain + ' Core · multiplier ×' + (1 + 0.2 * state.prestige.cores).toFixed(2), 'ok', 'prestige-done', 2000);
+  dirty = true;
+  saveGame();
+  activeTab = 'mining';
+  renderTabsActive();
+  renderAll();
+}
+
+function resetConfirm(){
+  showModal({
+    title:'⚠️ Reset Game?',
+    body:'<p>Semua progres — rig, manager, kartu, riset, guild, dan prestise — akan dihapus permanen dari browser ini.</p>' +
+         '<p>Tindakan ini <b>tidak bisa dibatalkan</b>.</p>',
+    actions:[{ label:'Batal', act:'closeModal', cls:'ghost' }, { label:'Ya, Reset Total', act:'doReset', cls:'danger' }]
+  });
+}
+
+function doReset(){
+  try {
+    var keys = [SAVE_KEY].concat(LEGACY_SAVE_KEYS);
+    if (activeSaveKey) keys.push(activeSaveKey);
+    keys.forEach(function(k){ try { localStorage.removeItem(k); } catch (e){} });
+  } catch (e){}
+  closeModal();
+  state = defaultState();
+  activeSaveKey = SAVE_KEY;
+  autoBuf = { count:0, spent:0, who:'' };
+  lastAutoToast = 0;
+  toastLast = {};
+  state.managerPool = [];
+  for (var i = 0; i < 4; i++) state.managerPool.push(makeManagerCandidate());
+  state.managerPoolAt = nowMs();
+  state.lastSalaryAt = nowMs();
+  state.lastTick = nowMs();
+  addOrder();
+  addOrder();
+  activeTab = 'mining';
+  dirty = true;
+  saveGame();
+  renderTabsActive();
+  renderAll();
+  toast('♻️ Game direset ke awal', 'ok', 'reset-done', 1500);
+}
+
+function copySave(){
+  var box = $('#exportBox');
+  if (!box) return;
+  var text = box.value;
+  var fallback = function(){
+    try {
+      box.focus(); box.select();
+      var ok = document.execCommand('copy');
+      toast(ok ? '📋 Save disalin ke clipboard' : 'Salin manual: tekan lama di kotak teks', ok ? 'ok' : 'warn');
+    } catch (e){ toast('Salin manual: tekan lama di kotak teks', 'warn'); }
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('📋 Save disalin ke clipboard', 'ok', 'copied', 1200); }, fallback);
+    } else fallback();
+  } catch (e){ fallback(); }
+}
+
+function importSave(){
+  var box = $('#importBox');
+  if (!box) return;
+  var txt = String(box.value || '').trim();
+  if (!txt){ toast('Tempel JSON save dulu', 'warn', 'import-empty', 1200); return; }
+  var parsed = safeParse(txt);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)){
+    toast('❌ Format save tidak valid', 'warn', 'import-err', 1500);
+    return;
+  }
+  try {
+    state = migrateSave(parsed);
+    ensureRuntimeShape();
+    ensurePool();
+    ensureOrdersInit();
+    state.lastTick = nowMs();
+    state.lastSalaryAt = nowMs();
+    state.lastSaved = 0;
+    activeSaveKey = SAVE_KEY;
+    dirty = true;
+    saveGame();
+    activeTab = 'mining';
+    renderTabsActive();
+    renderAll();
+    toast('📥 Save berhasil diimpor', 'ok', 'import-ok', 1500);
+  } catch (e){
+    console.warn('Impor save gagal', e);
+    toast('❌ Gagal memuat save', 'warn', 'import-err', 1500);
+  }
+}
+
+/* ============================================================================
+   TICKS
+============================================================================ */
+function driftMarket(){
+  Object.keys(COINS).forEach(function(sym){
+    var c = COINS[sym];
+    var cur = currentPrice(sym);
+    state.market.prev[sym] = cur;
+    var meanRev = ((c.price - cur) / c.price) * 0.04;
+    var change = (Math.random() - 0.5) * 2 * c.vol + meanRev;
+    change = clamp(change, -0.12, 0.12);
+    var next = cur * (1 + change);
+    next = clamp(next, c.price * 0.6, c.price * 1.5);
+    state.market.prices[sym] = next;
+  });
+}
+
+function flushAutoToast(){
+  if (!autoBuf.count) return;
+  var now = nowMs();
+  if (now - lastAutoToast < 12000) return;
+  toast('🤖 Auto-upgrade: ' + autoBuf.count + '× upgrade (−' + money(autoBuf.spent) + ') oleh ' + autoBuf.who, 'info', 'auto-upg', 8000);
+  autoBuf.count = 0;
+  autoBuf.spent = 0;
+  autoBuf.who = '';
+  lastAutoToast = now;
+}
+
+/* Auto-upgrade:
+   - manager 'auto'  → hanya rig tempat ia di-assign
+   - manager 'allinone' → semua rig
+   - notifikasi diagregasi & dibatasi (tidak spam) */
+function runAutoUpgraders(){
+  var autos = state.managers.filter(isAutoManager);
+  if (!autos.length || !state.rigs.length) return;
+  var done = {}, boughtAny = false;
+  autos.forEach(function(m){
+    var targets;
+    if (managerRole(m) === 'allinone'){
+      targets = state.rigs.slice();
+    } else {
+      targets = state.rigs.filter(function(r){ return r.uid === m.assignedRigId; });
+    }
+    targets.forEach(function(rig){
+      if (done[rig.uid]) return;
+      var cost = upgradeCost(rig);
+      if (state.usd >= cost){
+        done[rig.uid] = true;
+        performUpgrade(rig, cost, { auto:true });
+        autoBuf.count += 1;
+        autoBuf.spent += cost;
+        autoBuf.who = m.name;
+        boughtAny = true;
+      }
+    });
+  });
+  if (boughtAny){
+    flushAutoToast();
+    saveGame();
+  }
+}
+
+/* Market tick tiap 4 detik: harga bergerak, auto-upgrade, lalu income
+   ditambahkan := incomePerSecond() × 4.  Header $/s = incomePerSecond(). */
+function marketTick(){
+  driftMarket();
+  runAutoUpgraders();
+  var rate = incomePerSecond();
+  var gain = rate * MARKET_TICK_SECONDS;
+  state.usd = num(state.usd) + gain;
+  state.stats.totalEarned = (state.stats.totalEarned || 0) + gain;
+  state.lastTick = nowMs();
+  dirty = true;
+  softRender();
+}
+
+function fastTick(){
+  var now = nowMs();
+  var changed = false;
+
+  if (!state.quests || state.quests.day !== dayKey()){ resetQuests(); changed = true; }
+
+  if (now - num(state.managerPoolAt, 0) >= POOL_REFRESH_MS){
+    refreshManagerPool(true);
+    changed = true;
+  }
+
+  if (state.managers.length && now - num(state.lastSalaryAt, now) >= SALARY_INTERVAL_MS){
+    paySalaries();
+    changed = true;
+  }
+
+  var before = state.orders.length;
+  state.orders = state.orders.filter(function(o){ return num(o.expiresAt) > now; });
+  if (state.orders.length !== before) changed = true;
+
+  if (state.orders.length < 3 && now - num(state.lastOrderAt, 0) >= 25000){
+    addOrder();
+    changed = true;
+  }
+
+  flushAutoToast();
+  updateCountdowns();
+
+  if (changed){
+    dirty = true;
+    saveGame();
+    softRender();
+  }
+}
+
+/* ============================================================================
+   INIT / EVENTS
+============================================================================ */
+
+function switchTab(id){
+  if (!RENDERERS[id]) return;
+  activeTab = id;
+  renderTabsActive();
+  renderTab();
+  var btn = document.getElementById('tab-' + id);
+  if (btn && btn.scrollIntoView){
+    try { btn.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' }); } catch (e){}
+  }
+  try { window.scrollTo(0, 0); } catch (e){}
+}
+
+function handleAction(act, arg){
+  switch (act){
+    case 'focus':
+      if (!COINS[arg] || state.miningFocus === arg) return;
+      state.miningFocus = arg;
+      toast('⛏️ Fokus tambang: ' + arg, 'info', 'focus', 700);
+      dirty = true; saveGame(); softRender();
+      break;
+    case 'upgrade': manualUpgrade(arg); break;
+    case 'buyrig': buyRig(arg); break;
+    case 'unassign': unassignManager(arg); break;
+    case 'refreshPool': refreshManagerPool(false); break;
+    case 'hire': hireManager(arg); break;
+    case 'order': fulfillOrder(arg); break;
+    case 'research': buyResearch(arg); break;
+    case 'guildJoin': joinGuild(arg); break;
+    case 'guildDonate': donateGuild(parseInt(arg, 10)); break;
+    case 'guildLeave': leaveGuild(); break;
+    case 'pvpFight': pvpFight(); break;
+    case 'openPack': openPack(arg); break;
+    case 'claimQuest': claimQuest(arg); break;
+    case 'prestige': prestigeConfirm(); break;
+    case 'doPrestige': doPrestige(); break;
+    case 'resetConfirm': resetConfirm(); break;
+    case 'doReset': doReset(); break;
+    case 'closeModal': closeModal(); break;
+    case 'saveNow':
+      var ok = saveGame(true);
+      toast(ok ? '💾 Game tersimpan' : '⚠️ Gagal menyimpan (localStorage diblokir?)', ok ? 'ok' : 'warn', 'save-now', 1200);
+      break;
+    case 'exportSave': copySave(); break;
+    case 'importSave': importSave(); break;
+    case 'copySave': copySave(); break;
+    default: break;
+  }
+}
+
+document.addEventListener('click', function(e){
+  var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!btn) return;
+  var act = btn.dataset.act;
+  var arg = btn.dataset.arg;
+  if (act === 'tab'){ e.preventDefault(); switchTab(arg); return; }
+  if (btn.disabled) return;
+  handleAction(act, arg);
+});
+
+document.addEventListener('change', function(e){
+  var el = e.target && e.target.closest ? e.target.closest('[data-change]') : null;
+  if (!el) return;
+  var kind = el.dataset.change;
+  if (kind === 'assign-rig'){
+    /* pilih manager di kartu rig */
+    var mgrId = el.value;
+    var rigUid = el.dataset.arg;
+    if (mgrId) assignManager(mgrId, rigUid);
+    else softRender();
+  } else if (kind === 'assign-mgr'){
+    /* pilih rig di kartu manager */
+    var mid = el.dataset.arg;
+    var targetRig = el.value;
+    if (targetRig) assignManager(mid, targetRig);
+    else unassignManager(mid);
+  }
+});
+
+function ensureRuntimeShape(){
+  var now = nowMs();
+  if (!state.market || typeof state.market !== 'object') state.market = defaultState().market;
+  if (!state.market.prices || typeof state.market.prices !== 'object') state.market.prices = {};
+  if (!state.market.prev || typeof state.market.prev !== 'object') state.market.prev = {};
+  Object.keys(COINS).forEach(function(sym){
+    if (!(num(state.market.prices[sym], 0) > 0)) state.market.prices[sym] = COINS[sym].price;
+    if (!(num(state.market.prev[sym], 0) > 0)) state.market.prev[sym] = state.market.prices[sym];
+  });
+  if (!Array.isArray(state.rigs)) state.rigs = [];
+  if (!Array.isArray(state.managers)) state.managers = [];
+  if (!Array.isArray(state.managerPool)) state.managerPool = [];
+  if (!Array.isArray(state.orders)) state.orders = [];
+  if (!state.research || typeof state.research !== 'object') state.research = zeroResearch();
+  Object.keys(zeroResearch()).forEach(function(k){ state.research[k] = Math.max(0, Math.floor(num(state.research[k], 0))); });
+  if (!state.guild || typeof state.guild !== 'object') state.guild = { id:null, level:0, xp:0 };
+  if (!state.pvp || typeof state.pvp !== 'object') state.pvp = { rank:1000, wins:0, losses:0, lastAt:0, log:[] };
+  if (!Array.isArray(state.pvp.log)) state.pvp.log = [];
+  if (!Array.isArray(state.cards)) state.cards = [];
+  if (!state.prestige || typeof state.prestige !== 'object') state.prestige = { cores:0, count:0 };
+  if (!state.quests || typeof state.quests !== 'object') state.quests = { day:dayKey(), progress:{}, claimed:{} };
+  if (!state.quests.progress) state.quests.progress = {};
+  if (!state.quests.claimed) state.quests.claimed = {};
+  if (!state.stats || typeof state.stats !== 'object') state.stats = defaultState().stats;
+  Object.keys(defaultState().stats).forEach(function(k){ state.stats[k] = Math.max(0, num(state.stats[k], 0)); });
+  state.usd = Math.max(0, num(state.usd, 0));
+  state.coins = Math.max(0, num(state.coins, 0));
+  if (!COINS[state.miningFocus]) state.miningFocus = 'BTC';
+  state.managers.forEach(function(m){
+    if (m.assignedRigId && !state.rigs.some(function(r){ return r.uid === m.assignedRigId; })) m.assignedRigId = null;
+  });
+  if (!(num(state.managerPoolAt) > 0) || num(state.managerPoolAt) > now) state.managerPoolAt = 0;
+  if (!(num(state.lastSalaryAt) > 0)) state.lastSalaryAt = now;
+  if (!(num(state.lastOrderAt) > 0)) state.lastOrderAt = 0;
+  ensureQuests();
+}
+
+function ensurePool(){
+  if (state.managerPool.length === 0 || num(state.managerPoolAt) <= 0 || nowMs() - num(state.managerPoolAt) >= POOL_REFRESH_MS){
+    state.managerPool = [];
+    for (var i = 0; i < 4; i++) state.managerPool.push(makeManagerCandidate());
+    state.managerPoolAt = nowMs();
+  }
+}
+
+function ensureOrdersInit(){
+  var guard = 0;
+  while (state.orders.length < 2 && guard < 4){ addOrder(); guard++; }
+}
+
+function computeOfflineEarnings(){
+  var savedAt = num(state.lastSaved, 0);
+  if (!(savedAt > 0)) return null;
+  var elapsed = (nowMs() - savedAt) / 1000;
+  if (elapsed < 60) return null;
+  var capped = Math.min(elapsed, MAX_OFFLINE_SECONDS);
+  var eff = offlineEfficiency();
+  var rate = incomePerSecond() * eff;
+  var gain = rate * capped;
+  if (!(gain > 0.01)) return null;
+  state.usd = num(state.usd, 0) + gain;
+  state.stats.totalEarned = (state.stats.totalEarned || 0) + gain;
+  return { rawSec: elapsed, sec: capped, gain: gain, rate: rate, eff: eff, capped: elapsed > MAX_OFFLINE_SECONDS };
+}
+
+function showOfflineModal(off){
+  var body = '<p>Selamat datang kembali! Rig kamu tetap menambang saat game ditutup dengan efisiensi offline <b>' + Math.round(off.eff * 100) + '%</b>.</p>' +
+    '<p style="font-size:22px;font-weight:800;color:#34f5a0;margin:6px 0">+' + money(off.gain) + '</p>' +
+    '<p>Durasi offline: <b>' + fmtDuration(off.sec) + '</b>' + (off.capped ? ' <span class="muted">(dibatasi maks. 2 jam)</span>' : '') + '<br>' +
+    'Rate offline: <b>' + money(off.rate) + '/s</b> × ' + fmtDuration(off.sec) + '</p>';
+  showModal({
+    title:'⛏️ Penghasilan Offline',
+    body: body,
+    actions:[{ label:'Klaim ✨', act:'closeModal', cls:'primary' }]
+  });
+}
+
+var gameInitialized = false;
+
+function initGame(){
+  if (gameInitialized) return;
+  gameInitialized = true;
+  var loaded = loadGame();
+  state = loaded.state;
+  ensureRuntimeShape();
+
+  /* Offline earnings dihitung dari timestamp save terakhir (maks 2 jam) */
+  offlineReport = loaded.loaded ? computeOfflineEarnings() : null;
+
+  ensurePool();
+  ensureOrdersInit();
+  state.lastTick = nowMs();
+  state.lastSalaryAt = nowMs();
+  state.lastOrderAt = num(state.lastOrderAt, 0);
+
+  dirty = true;
+  saveGame(false); /* menyimpan hasil migrasi + klaim offline agar tidak dobel */
+  buildTabs();
+  renderAll();
+
+  if (offlineReport){
+    var rep = offlineReport;
+    setTimeout(function(){ showOfflineModal(rep); }, 450);
+  }
+
+  setInterval(fastTick, 1000);
+  setInterval(marketTick, MARKET_TICK_MS);
+  setInterval(function(){ if (dirty) saveGame(false); }, 10000);
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) saveGame(false);
+  });
+  window.addEventListener('pagehide', function(){ saveGame(false); });
+}
+
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', initGame);
+} else {
+  initGame();
+}
+</script>
+</body>
+</html>
